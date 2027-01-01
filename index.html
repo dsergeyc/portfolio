@@ -338,6 +338,34 @@
     .dsn-theme { position: relative; margin: auto; width: min(100%, calc((100vh - 280px) * 1.422)); aspect-ratio: 2240 / 1575; flex-shrink: 0; border-radius: 12px; overflow: hidden; }
     .dsn-theme img { position: absolute; inset: 0; width: 100%; height: 100%; }
     .dsn-theme .dk { clip-path: polygon(62% 0, 100% 0, 100% 100%, 46% 100%); }
+    .hof { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-content: center; }
+    .hof section { background: #F6F6F6; color: #1D1D1F; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+    .hof h3 { font-size: 18px; font-weight: 600; margin: 0; }
+    .hof figcaption { font-size: 14px; color: #55555A; margin-bottom: 8px; }
+    .hof-note { font-size: 14px; line-height: 1.4; color: #55555A; margin: 0; }
+    .hof b { font-weight: 600; margin-right: 4px; }
+    .hof .ok { color: #05704A; }
+    .hof .no { color: #C4200F; }
+    .hof img { display: block; width: 100%; height: auto; }
+    .hof-key { display: flex; gap: 18px; margin: 12px 0 0; font-size: 14px; color: #55555A; }
+    .hof-key i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 7px; }
+    .hof dl { margin: 0; display: grid; gap: 12px; font-size: 14px; line-height: 1.4; }
+    .hof dt { font-weight: 600; }
+    .hof dd { margin: 0; color: #55555A; }
+    @media (max-height: 780px) and (min-width: 769px) {
+      .hof section { padding: 14px 16px; gap: 10px; }
+      .hof figcaption { margin-bottom: 5px; }
+      .hof dl { gap: 8px; }
+    }
+    @media (max-width: 768px) {
+      .hof { grid-template-columns: 1fr 1fr; }
+      .hof-parts { grid-column: 1 / -1; display: grid !important; grid-template-columns: 1fr 1fr; }
+      .hof-parts h3 { grid-column: 1 / -1; }
+    }
+    @media (max-width: 600px) {
+      .hof { flex: none; grid-template-columns: 1fr; gap: 14px; }
+      .hof section, .hof-parts { padding: 16px; grid-template-columns: 1fr; }
+    }
     @media (min-width: 601px) and (max-width: 768px) {
       .dsn-row.four { grid-template-columns: 270px 270px; justify-content: center; gap: 24px; }
     }
@@ -1708,6 +1736,41 @@
       <div><span class="tk-n">5</span><div><div class="h3">Spacing</div><p class="body">24, 16, 12 desktop. 16, 12 mobile</p></div></div>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- CS1 DEV HANDOFF · crops of the original Adobe specs ── -->
+<div class="slide dsn col">
+  <div class="dsn-head">
+    <div class="label">Developer handoff, Adobe specs</div>
+    <div class="h2">Developers get the rules, not just the screens.</div>
+    <p class="body">The spec covers what can change, how it behaves, and what to avoid.</p>
+  </div>
+  <div class="hof">
+    <section class="hof-parts">
+      <h3>What can change</h3>
+      <div><img data-src="portfolio/assets/images/spec-parts.webp" alt="Action module spec with fixed parts in purple and flexible parts in pink">
+      <p class="hof-key"><span><i style="background:#CFC6F7"></i>Fixed</span><span><i style="background:#F3BFD9"></i>Flexible</span></p></div>
+      <dl>
+        <div><dt>Heading</dt><dd>Required. The text can change, the position and color can’t.</dd></div>
+        <div><dt>Body copy</dt><dd>Optional. Used when the heading needs context.</dd></div>
+        <div><dt>Content area</dt><dd>Takes text, images or motion.</dd></div>
+        <div><dt>Buttons</dt><dd>Optional. They come after the content.</dd></div>
+      </dl>
+    </section>
+    <section>
+      <h3>States</h3>
+      <figure><figcaption>Baseline</figcaption><img data-src="portfolio/assets/images/spec-baseline.webp" alt="Action module, baseline"></figure>
+      <figure><figcaption>Error</figcaption><img data-src="portfolio/assets/images/spec-error.webp" alt="Action module, error"></figure>
+      <figure><figcaption>Loading</figcaption><img data-src="portfolio/assets/images/spec-loading.webp" alt="Action module, loading"></figure>
+    </section>
+    <section>
+      <h3>Do and don’t</h3>
+      <figure><figcaption><b class="ok">✓ Do</b> Let long headings wrap.</figcaption><img data-src="portfolio/assets/images/spec-do-wrap.webp" alt="Action module with a two line heading"></figure>
+      <figure><figcaption><b class="no">✕ Don’t</b> Reduce the side padding.</figcaption><img data-src="portfolio/assets/images/spec-dont-padding.webp" alt="Action module with text touching the edges"></figure>
+      <p class="hof-note"><b class="no">✕ Don’t</b> Shrink it below 250px wide.</p>
+      <p class="hof-note"><b class="no">✕ Don’t</b> Stretch it on bigger screens.</p>
+    </section>
   </div>
 </div>
 
