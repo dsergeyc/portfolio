@@ -346,7 +346,7 @@
     .uf-row.uf-top { margin-bottom: 12px; font-size: 15px; text-align: center; }
     .uf-row.uf-top i { background: none; }
     .uf-data p { font-size: 14px; line-height: 1.5; color: var(--t2); margin: 14px 0 0; }
-    .tv { --w: min(440px, max(27vw, 330px), calc((100vh - 320px) * 1.1)); flex: 1; min-height: 0; display: grid; grid-template-columns: var(--w) 84px minmax(0, 420px); align-content: center; justify-content: center; }
+    .tv { --w: min(420px, max(27vw, 300px), calc((100vh - 440px) * 1.07)); flex: 1; min-height: 0; display: grid; grid-template-columns: var(--w) 72px minmax(0, 600px); align-content: center; justify-content: center; }
     .tv-card { position: relative; aspect-ratio: 358 / 324; }
     .slide .tv-card img { display: block; width: 100%; height: 100%; border-radius: 4.5% / 5% !important; }
     .tv-card svg { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -356,7 +356,7 @@
     .tv-link { width: 100%; height: 0; min-height: 100%; }
     .tv-link path { fill: none; stroke: #0D99FF; stroke-width: 1.6px; vector-effect: non-scaling-stroke; }
     .tv-link path:last-child { stroke: #FF5FCF; }
-    .tv-panel { background: #1E1E1E; border: 1px solid #444; border-radius: 14px; display: grid; grid-template-rows: 16fr repeat(4, 21fr); overflow: hidden; }
+    .tv-panel { background: #1E1E1E; border: 1px solid #444; border-radius: 14px; display: grid; grid-template-rows: 12fr repeat(4, 22fr); overflow: hidden; }
     .tv-top { display: flex; align-items: center; gap: 10px; padding: 0 20px; font-size: 15px; font-weight: 600; color: #fff; }
     .tv-row { display: flex; align-items: center; gap: 16px; padding: 6px 20px; border-top: 1px solid #444; }
     .tv-row > span { flex: 1; min-width: 0; }
@@ -364,6 +364,16 @@
     .tv-row b { display: inline-block; font-size: 15px; line-height: 1.3; font-weight: 500; color: #fff; background: #383838; border: 1px solid #505050; border-radius: 6px; padding: 3px 9px; }
     .tv-row code { font: 500 14px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: #D0D0D0; }
     .tv-row i { width: 28px; height: 28px; border-radius: 6px; border: 1.5px solid rgba(255,255,255,0.6); flex-shrink: 0; }
+    .tv .tv-top { gap: 16px; } .tv-top svg { margin-right: -6px; } .tv-top > span { flex: 1; } .tv .tv-top code, .tv .tv-top em { font: 500 13px/1.3 inherit; font-family: inherit; color: #B3B3B3; }
+    .tv-panel code { width: 76px; flex-shrink: 0; } .tv-panel em { width: 108px; flex-shrink: 0; font-style: normal; font-size: 14px; font-weight: 500; color: #fff; }
+    .tv-row em small { margin: 3px 0 0; }
+    .tv-all { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: min(40px, 4vh); }
+    .tv-all h4 { margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid #444; font-size: 14px; font-weight: 500; color: #D0D0D0; }
+    .tv-all > div > div { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; align-items: start; }
+    .tv-all figure { margin: 0; display: flex; flex-direction: column; } .tv-all figcaption { order: -1; font-size: 12px; color: #B3B3B3; margin-bottom: 7px; white-space: nowrap; }
+    .slide .tv-all img { display: block; width: 100%; height: auto; border-radius: 4px !important; }
+    .tv-all .on img { outline: 2px solid #0D99FF; outline-offset: 2px; } .tv-all .on figcaption { color: #fff; }
+    @media (max-width: 1100px) { .tv-panel em { display: none; } }
     .tv-row i.sp { background: linear-gradient(90deg, #FF5FCF 0 5px, transparent 5px calc(100% - 5px), #FF5FCF calc(100% - 5px)); }
     .phs { flex: 1; min-height: 0; display: flex; gap: 48px; align-items: center; justify-content: center; }
     .ph { position: relative; flex-shrink: 0; width: min(300px, calc((100vh - 290px) * 0.462)); aspect-ratio: 390 / 844; border-radius: 26px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,0.22); }
@@ -450,6 +460,7 @@
       .tv-card { width: var(--w); }
       .tv-link, .tv-card .ln { display: none; }
       .tv-panel { width: 100%; grid-template-rows: 44px repeat(4, minmax(60px, auto)); }
+      .tv-all { width: 100%; max-width: 620px; gap: 24px; margin-top: 4px; } .tv-all figcaption { display: none; } .tv-all > div > div { gap: 8px; }
       .uf { grid-template-columns: 1fr; align-content: center; gap: 40px; }
       .uf figure { width: 62%; }
       .phs.cap .ph { width: min(218px, calc((100vw - 168px) / 3)); }
@@ -462,6 +473,7 @@
       .phs.cap .ph { width: calc((100vw - 50px) / 2); }
       .phs.cap figure { width: calc((100vw - 50px) / 2); }
       .phs.cap.tri { gap: 8px; }
+      .tv-all { display: none; }
       .fg-bar { padding: 9px 14px; font-size: 14px; } .fg-bar span { font-size: 13px; }
       .fg-sets { padding: 10px 14px 14px; gap: 8px; } .fg-sets small { margin-bottom: 4px; font-size: 12px; }
       .fg-scr { padding: 10px 14px 14px; gap: 10px; } .fg-scr figcaption { font-size: 12px; margin-bottom: 4px; } .fg-link { height: 22px; }
@@ -472,7 +484,7 @@
       .fg-ax { flex-direction: column; gap: 16px; } .fg-ax .fg { width: 100%; } .fg-foc { width: min(200px, calc((100vh - 545px) * 0.51)); padding: 8px 6px; }
       .fg-ax dl > div { padding: 9px 14px; } .fg-ax dt { font-size: 12px; margin-bottom: 2px; } .fg-ax dd { font-size: 14px; }
       .tv { --w: min(270px, calc((100vh - 540px) * 1.1)); gap: 16px; } .tv-panel { grid-template-rows: 40px repeat(4, auto); min-height: max-content; }
-      .tv-row { padding: 8px 14px; gap: 12px; } .tv-top { padding: 0 14px; }
+      .tv-row { padding: 8px 14px; gap: 12px; } .tv .tv-top { padding: 0 14px; gap: 12px; }
       .tv-row b { font-size: 12px; padding: 1px 7px; } .tv-row small { font-size: 12px; margin-bottom: 2px; } .tv-row code { font-size: 13px; }
       .uf-row { grid-template-columns: 52px 1fr 12px 1fr 12px 1fr; font-size: 15px; }
       .uf-row b { font-size: 21px; padding: 16px 2px; }
@@ -1823,13 +1835,17 @@
   </div>
   <div class="tv">
     <div class="tv-card"><img data-src="portfolio/assets/images/spec-token-card.webp" alt="Order summary card from the Adobe mobile spec"><svg viewBox="0 0 358 324" aria-hidden="true"><g class="pad"><rect x="0" y="162" width="16" height="146"/><rect x="342" y="162" width="16" height="146"/></g><g class="sel"><rect x="12" y="16" width="144" height="26"/><rect x="250" y="64" width="96" height="46"/><rect x="81" y="107" width="99" height="22"/></g><g class="ln"><path d="M156 29H358"/><path d="M346 76H358"/><path d="M180 118H200V138H358"/></g></svg></div>
-    <svg class="tv-link" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90C50 90 50 265 100 265"/><path d="M0 235C50 235 50 475 100 475"/><path d="M0 426C50 426 50 685 100 685"/><path d="M0 725C50 725 50 895 100 895"/></svg>
+    <svg class="tv-link" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90C50 90 50 230 100 230"/><path d="M0 235C50 235 50 450 100 450"/><path d="M0 426C50 426 50 670 100 670"/><path d="M0 725C50 725 50 890 100 890"/></svg>
     <div class="tv-panel">
-      <div class="tv-top"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0l3 3-3 3-3-3zM7 8l3 3-3 3-3-3zM3 4l3 3-3 3-3-3zM11 4l3 3-3 3-3-3z" fill="#B18CFF"/></svg>Order summary</div>
-      <div class="tv-row"><i style="background:#131313"></i><span><small>Title</small><b>Headings, Titles, Section Headers</b></span><code>#131313</code></div>
-      <div class="tv-row"><i style="background:#292929"></i><span><small>Price</small><b>Body text</b></span><code>#292929</code></div>
-      <div class="tv-row"><i style="background:#05834E"></i><span><small>Trial message</small><b>Positive</b></span><code>#05834E</code></div>
-      <div class="tv-row"><i class="sp"></i><span><small>Padding</small><b>Size-200</b></span><code>16</code></div>
+      <div class="tv-top"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0l3 3-3 3-3-3zM7 8l3 3-3 3-3-3zM3 4l3 3-3 3-3-3zM11 4l3 3-3 3-3-3z" fill="#B18CFF"/></svg><span>Order summary</span><code>Value</code><em>Type style</em></div>
+      <div class="tv-row"><i style="background:#131313"></i><span><small>Title</small><b>Headings, Titles, Section Headers</b></span><code>#131313</code><em>Title 2<small>20 / 24</small></em></div>
+      <div class="tv-row"><i style="background:#292929"></i><span><small>Price</small><b>Body text</b></span><code>#292929</code><em>Body Primary<small>16 / 24</small></em></div>
+      <div class="tv-row"><i style="background:#05834E"></i><span><small>Trial message</small><b>Positive</b></span><code>#05834E</code><em>Detail M<small>14 / 18</small></em></div>
+      <div class="tv-row"><i class="sp"></i><span><small>Padding</small><b>Size-200</b></span><code>16 px</code><em>–</em></div>
+    </div>
+    <div class="tv-all">
+      <div><h4>Individual</h4><div><figure><img data-src="portfolio/assets/images/spec-os-i1b.webp" alt="Order summary variant"><figcaption>Buy</figcaption></figure><figure><img data-src="portfolio/assets/images/spec-os-i1t.webp" alt="Order summary variant"><figcaption>Trial</figcaption></figure><figure><img data-src="portfolio/assets/images/spec-os-i2b.webp" alt="Order summary variant"><figcaption>2 apps, buy</figcaption></figure><figure><img data-src="portfolio/assets/images/spec-os-i2m.webp" alt="Order summary variant"><figcaption>Buy + trial</figcaption></figure><figure><img data-src="portfolio/assets/images/spec-os-i2t.webp" alt="Order summary variant"><figcaption>2 apps, trial</figcaption></figure></div></div>
+      <div><h4>Teams</h4><div><figure><img data-src="portfolio/assets/images/spec-os-t1b.webp" alt="Order summary variant"><figcaption>Buy</figcaption></figure><figure class="on"><img data-src="portfolio/assets/images/spec-os-t1t.webp" alt="Order summary variant"><figcaption>Trial</figcaption></figure><figure><img data-src="portfolio/assets/images/spec-os-t2b.webp" alt="Order summary variant"><figcaption>2 apps, buy</figcaption></figure><figure><img data-src="portfolio/assets/images/spec-os-t2m.webp" alt="Order summary variant"><figcaption>Buy + trial</figcaption></figure><figure><img data-src="portfolio/assets/images/spec-os-t2t.webp" alt="Order summary variant"><figcaption>2 apps, trial</figcaption></figure></div></div>
     </div>
   </div>
 </div>
