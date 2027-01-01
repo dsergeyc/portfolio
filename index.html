@@ -333,6 +333,16 @@
     .dsn-row.three { grid-template-columns: repeat(3, 1fr); gap: 28px; }
     .dsn-row figcaption { font-size: 15px; font-weight: 500; color: var(--t2); margin-bottom: 12px; }
     .slide .dsn-row img { display: block; width: 100%; height: auto; border-radius: 12px !important; }
+    .uf { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.55fr 1fr; gap: 56px; align-items: center; }
+    .uf figure { margin: 0; }
+    .slide .uf img { display: block; width: 100%; height: auto; border-radius: 14px !important; }
+    .uf figcaption { font-size: 15px; color: var(--t2); margin-top: 14px; }
+    .uf-row { display: grid; grid-template-columns: 0.8fr 1fr 1fr; gap: 12px; align-items: center; padding: 18px 0; border-top: 1px solid rgba(255,255,255,0.14); font-size: 17px; color: var(--t2); }
+    .uf-row b { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; }
+    .uf-row.on, .uf-row.on b { color: var(--t1); }
+    .uf-row.on b { color: #4CC38A; }
+    .uf-row.uf-top { border: 0; padding: 0 0 12px; font-size: 14px; }
+    .uf-data p { font-size: 14px; line-height: 1.5; color: var(--t2); margin: 14px 0 0; }
     .phs { flex: 1; min-height: 0; display: flex; gap: 48px; align-items: center; justify-content: center; }
     .ph { position: relative; flex-shrink: 0; width: min(300px, calc((100vh - 290px) * 0.462)); aspect-ratio: 390 / 844; border-radius: 26px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,0.22); }
     .slide .ph img { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -353,6 +363,7 @@
     .fo-notes .h3 { margin-bottom: 6px; }
     @media (max-width: 960px) {
       .phs { gap: 20px; }
+      .uf { grid-template-columns: 1fr; align-content: center; gap: 32px; }
       .phs.cap .ph { width: min(218px, calc((100vw - 168px) / 3)); }
       .ph { width: min(218px, calc((100vw - 168px) / 3)); border-radius: 20px; }
       .fo-notes { width: 180px; margin-left: 0; gap: 20px; }
@@ -399,12 +410,16 @@
     }
     @media (min-width: 601px) and (max-width: 768px) {
       .dsn-row.four { grid-template-columns: 270px 270px; justify-content: center; gap: 24px; }
+      .dsn-row.three.old { grid-template-columns: 1fr; justify-items: center; }
+      .dsn-row.three.old figure { width: min(100%, calc((100vh - 400px) / 3 * 1.28)); }
     }
     @media (max-width: 600px) {
       .slide.dsn { padding: 64px 18px 68px; gap: 24px; }
       .dsn-row.four { grid-template-columns: 1fr 1fr; gap: 20px 12px; }
       .dsn-row.three { grid-template-columns: 1fr; gap: 16px; align-content: start; justify-items: center; }
       .dsn-row.three figure { width: 47%; }
+      .dsn-row.three.old { align-content: center; gap: 20px; }
+      .dsn-row.three.old figure { width: min(100%, calc((100vh - 330px) / 3 * 1.28)); }
       .dsn-row figcaption { font-size: 13px; margin-bottom: 8px; }
     }
     .aimap { display: grid; grid-template-columns: repeat(5,1fr); width: 100%; list-style: none; }
@@ -1340,95 +1355,37 @@
   </div>
 </div>
 
-<!-- 6b · CS1 PROBLEM IMAGE, mobile ── -->
+<!-- 6b · CS1 PROBLEM IMAGE, three steps ── -->
 <div class="slide dsn col">
   <div class="dsn-head">
     <div class="label">Before</div>
     <div class="h2">The old checkout experience.</div>
   </div>
-  <div class="phs cap">
-    <figure><figcaption>Payment, top</figcaption><div class="ph"><img data-src="portfolio/assets/images/ng-old-m-top.webp" alt="Top of the old mobile payment page"></div></figure>
-    <figure><figcaption>Payment, rest</figcaption><div class="ph"><img data-src="portfolio/assets/images/ng-old-m-rest.webp" alt="Rest of the old mobile payment page, with the cart, terms and button"></div></figure>
+  <div class="dsn-row three old">
+    <figure><figcaption>Email</figcaption><img data-src="portfolio/assets/images/ng-old-d-email.webp" alt="Old email step"></figure>
+    <figure><figcaption>Payment</figcaption><img data-src="portfolio/assets/images/ng-old-d-payment.webp" alt="Old payment step"></figure>
+    <figure><figcaption>Confirmation</figcaption><img data-src="portfolio/assets/images/ng-old-d-done.webp" alt="Old confirmation page"></figure>
   </div>
 </div>
 
 
-<!-- 8b1 · CS2 DATA ─────────────────────────────── -->
-<div class="slide col" style="justify-content:center; padding:72px 64px 40px;">
-  <div style="max-width:1060px; width:100%; margin-left:auto; margin-right:auto;">
-    <div class="label" style="margin-bottom:8px;">Data</div>
-    <div class="h2" style="margin-bottom:44px;">Combining steps led to a <span style="text-decoration:underline; text-underline-offset:4px;">7% lift</span> in gross new orders.</div>
-    <div class="data-cols" style="display:grid; grid-template-columns:1fr 1fr; gap:48px;">
-
-      <!-- CCD D2P -->
-      <div>
-        <div style="font-size:13px; opacity:0.65; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:20px;">Buying</div>
-        <div style="display:grid; grid-template-columns:72px 20px 1fr 20px 1fr 20px 1fr; margin-bottom:8px;">
-          <div></div><div></div>
-          <div style="text-align:center; font-size:13px; opacity:0.55; letter-spacing:0.03em;">Commitment</div><div></div>
-          <div style="text-align:center; font-size:13px; opacity:0.55; letter-spacing:0.03em;">Payment</div><div></div>
-          <div style="text-align:center; font-size:13px; opacity:0.55; letter-spacing:0.03em;">Confirmation</div>
-        </div>
-        <div style="display:grid; grid-template-columns:72px 20px 1fr 20px 1fr 20px 1fr; align-items:center; margin-bottom:10px;">
-          <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.18); border-radius:8px; padding:14px 4px; text-align:center;">
-            <div style="font-size:18px; font-weight:600;">34K</div>
-            <div style="font-size:12px; opacity:0.6; margin-top:3px; letter-spacing:0.02em;">2 in 1</div>
-          </div>
-          <div style="height:1px; background:rgba(255,255,255,0.12);"></div>
-          <div style="border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:14px 4px; text-align:center; font-size:18px; font-weight:500;">35.3%</div>
-          <div style="height:1px; background:rgba(255,255,255,0.12);"></div>
-          <div style="border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:14px 4px; text-align:center; font-size:18px; font-weight:500;">34%</div>
-          <div style="height:1px; background:rgba(255,255,255,0.12);"></div>
-          <div style="border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:14px 4px; text-align:center; font-size:18px; font-weight:500;">12%</div>
-        </div>
-        <div style="display:grid; grid-template-columns:72px 20px 1fr 20px 1fr 20px 1fr; align-items:center;">
-          <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.18); border-radius:8px; padding:14px 4px; text-align:center;">
-            <div style="font-size:18px; font-weight:600;">34K</div>
-            <div style="font-size:12px; opacity:0.6; margin-top:3px; letter-spacing:0.02em;">3 in 1</div>
-          </div>
-          <div style="grid-column:2/5; height:1px; background:rgba(255,255,255,0.1);"></div>
-          <div style="border:1px solid rgba(74,222,128,0.5); border-radius:8px; padding:14px 4px; text-align:center; font-size:18px; font-weight:600; color:#fff;">37.3%</div>
-          <div style="height:1px; background:rgba(255,255,255,0.12);"></div>
-          <div style="border:1px solid rgba(74,222,128,0.5); border-radius:8px; padding:14px 4px; text-align:center; font-size:18px; font-weight:600; color:#fff;">13.5%</div>
-        </div>
-      </div>
-
-      <!-- CCD TwP -->
-      <div>
-        <div style="font-size:13px; opacity:0.65; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:20px;">Trials</div>
-        <div style="display:grid; grid-template-columns:72px 20px 1fr 20px 1fr 20px 1fr; margin-bottom:8px;">
-          <div></div><div></div>
-          <div style="text-align:center; font-size:13px; opacity:0.55; letter-spacing:0.03em;">Commitment</div><div></div>
-          <div style="text-align:center; font-size:13px; opacity:0.55; letter-spacing:0.03em;">Payment</div><div></div>
-          <div style="text-align:center; font-size:13px; opacity:0.55; letter-spacing:0.03em;">Confirmation</div>
-        </div>
-        <div style="display:grid; grid-template-columns:72px 20px 1fr 20px 1fr 20px 1fr; align-items:center; margin-bottom:10px;">
-          <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.18); border-radius:8px; padding:14px 4px; text-align:center;">
-            <div style="font-size:18px; font-weight:600;">57K</div>
-            <div style="font-size:12px; opacity:0.6; margin-top:3px; letter-spacing:0.02em;">2 in 1</div>
-          </div>
-          <div style="height:1px; background:rgba(255,255,255,0.12);"></div>
-          <div style="border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:14px 4px; text-align:center; font-size:18px; font-weight:500;">45.2%</div>
-          <div style="height:1px; background:rgba(255,255,255,0.12);"></div>
-          <div style="border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:14px 4px; text-align:center; font-size:18px; font-weight:500;">29.7%</div>
-          <div style="height:1px; background:rgba(255,255,255,0.12);"></div>
-          <div style="border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:14px 4px; text-align:center; font-size:18px; font-weight:500;">20.6%</div>
-        </div>
-        <div style="display:grid; grid-template-columns:72px 20px 1fr 20px 1fr 20px 1fr; align-items:center;">
-          <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.18); border-radius:8px; padding:14px 4px; text-align:center;">
-            <div style="font-size:18px; font-weight:600;">57K</div>
-            <div style="font-size:12px; opacity:0.6; margin-top:3px; letter-spacing:0.02em;">3 in 1</div>
-          </div>
-          <div style="grid-column:2/5; height:1px; background:rgba(255,255,255,0.1);"></div>
-          <div style="border:1px solid rgba(74,222,128,0.5); border-radius:8px; padding:14px 4px; text-align:center; font-size:18px; font-weight:600; color:#fff;">39.2%</div>
-          <div style="height:1px; background:rgba(255,255,255,0.12);"></div>
-          <div style="border:1px solid rgba(74,222,128,0.5); border-radius:8px; padding:14px 4px; text-align:center; font-size:18px; font-weight:600; color:#fff;">21.7%</div>
-        </div>
-      </div>
-
+<!-- 8b1 · CS2 DATA, trials only ── -->
+<div class="slide dsn col">
+  <div class="dsn-head">
+    <div class="label">Test before checkout</div>
+    <div class="h2">Combining steps led to a <span style="text-decoration:underline; text-underline-offset:4px;">7% lift</span> in gross new orders.</div>
+  </div>
+  <div class="uf">
+    <figure><img data-src="portfolio/assets/images/upper-funnel-plans.webp" alt="Adobe window with plans on the left and subscriptions on the right"><figcaption>Plan and subscription on one screen</figcaption></figure>
+    <div class="uf-data">
+      <div class="uf-row uf-top"><span></span><span>Reached payment</span><span>Finished</span></div>
+      <div class="uf-row"><span>Before</span><b>29.7%</b><b>20.6%</b></div>
+      <div class="uf-row on"><span>After</span><b>39.2%</b><b>21.7%</b></div>
+      <p>7% is for trials and purchases together. Trials shown here.</p>
     </div>
   </div>
 </div>
+
 
 <!-- 7 · CS1 HYPOTHESIS ──────────────────────── -->
 <div class="slide col" style="justify-content:center; align-items:center; text-align:center;">
@@ -1775,7 +1732,7 @@
   </div>
   <div class="phs cap">
     <figure><figcaption>Trial</figcaption><div class="ph"><img data-src="portfolio/assets/images/ds-m-cart-trial.webp" alt="Mobile checkout with the cart for a free trial"></div></figure>
-    <figure><figcaption>Purchase</figcaption><div class="ph"><img data-src="portfolio/assets/images/ds-m-cart-buy.webp" alt="Mobile checkout with the same cart for a purchase"></div></figure>
+    <figure><figcaption>Purchase</figcaption><div class="ph"><img data-src="portfolio/assets/images/ds-m-cart-purchase.webp" alt="Mobile checkout with the same cart for a purchase"></div></figure>
   </div>
 </div>
 
