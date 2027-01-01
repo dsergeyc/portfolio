@@ -321,6 +321,12 @@
       .ds-pic { grid-row: 1 / 4; margin: 0; align-self: center; }
       .ds-pic text { display: none; }
     }
+    .kpis { list-style: none; margin-top: 12px; }
+    .kpis li { font-size: clamp(34px, 5vw, 76px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.1; padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.18); }
+    .kpis-more { display: grid; grid-template-columns: auto 1fr 1fr; gap: 12px 40px; align-items: baseline; margin-top: 32px; }
+    .kpis-more .h3 { font-weight: 500; color: rgba(245,245,247,0.8); }
+    @media (max-width: 768px) { .kpis-more { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { .kpis li { font-size: 31px; } }
     .aimap { display: grid; grid-template-columns: repeat(5,1fr); width: 100%; list-style: none; }
     .aimap-step { position: relative; padding-right: 28px; }
     .aimap-step:last-child { padding-right: 0; }
@@ -1456,24 +1462,16 @@
 <!-- 9i · CS1 MEASURING SUCCESS ──────────────── -->
 <div class="slide col" style="justify-content:center;">
   <div class="w mx">
-    <div class="label">Measuring Success</div>
-    <div class="h1" style="margin-bottom:32px;">Success, defined before we built.</div>
-    <div class="g2">
-      <div class="card col" style="gap:12px;">
-        <div style="font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--t3);">Primary</div>
-        <ul class="list">
-          <li>Overall conversion rate</li>
-          <li>Incremental ARR</li>
-          <li>Click-through rate</li>
-        </ul>
-      </div>
-      <div class="card col" style="gap:12px;">
-        <div style="font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--t3);">Secondary</div>
-        <ul class="list">
-          <li>Adoption of shared components across teams</li>
-          <li>Faster time-to-market for monetization experiments</li>
-        </ul>
-      </div>
+    <div class="label">Success metrics, set before we built</div>
+    <ul class="kpis">
+      <li>Overall conversion rate</li>
+      <li>Incremental ARR</li>
+      <li>Click-through rate</li>
+    </ul>
+    <div class="kpis-more">
+      <div class="body">Secondary</div>
+      <div class="h3">Adoption of shared components across teams</div>
+      <div class="h3">Faster time-to-market for monetization experiments</div>
     </div>
   </div>
 </div>
