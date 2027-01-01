@@ -340,17 +340,33 @@
     .fo rect { fill: none; stroke: #3B63FB; stroke-width: 1.75; stroke-dasharray: 5 4; }
     .fo circle { fill: #2B4BD6; stroke: #fff; stroke-width: 1.5; }
     .fo text { fill: #fff; font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .phs figcaption { font-size: 17px; font-weight: 500; color: var(--t1); margin-bottom: 14px; text-align: center; }
+    .phs.cap .ph { width: min(300px, calc((100vh - 300px) * 0.462)); }
+    .phs .ok { color: #4CC38A; font-weight: 600; margin-right: 4px; }
+    .phs .no { color: #FF7A6B; font-weight: 600; margin-right: 4px; }
+    .fo-notes.num > div { display: flex; gap: 14px; }
+    .fo-notes .tk-n { margin-top: 2px; }
+    .fo.sp rect { stroke: none; fill: #7c4dff; }
+    .fo.sp circle { fill: #7c4dff; stroke: none; }
+    .ai-accent { background: linear-gradient(90deg, #7c9dff, #c08bff); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .fo-notes { width: 300px; display: grid; gap: 28px; margin-left: 24px; }
     .fo-notes .h3 { margin-bottom: 6px; }
     @media (max-width: 960px) {
       .phs { gap: 20px; }
+      .phs.cap .ph { width: min(218px, calc((100vw - 168px) / 3)); }
       .ph { width: min(218px, calc((100vw - 168px) / 3)); border-radius: 20px; }
       .fo-notes { width: 180px; margin-left: 0; gap: 20px; }
     }
     @media (max-width: 600px) {
-      .phs { flex-wrap: wrap; align-content: center; gap: 24px 14px; }
+      .phs { flex-wrap: wrap; align-content: safe center; gap: 24px 14px; }
       .ph { width: calc((100vw - 50px) / 2); border-radius: 16px; }
+      .phs.cap .ph { width: calc((100vw - 50px) / 2); }
+      .phs.cap figure { width: calc((100vw - 50px) / 2); }
+      .phs figcaption { font-size: 13px; margin-bottom: 10px; white-space: nowrap; }
+      .phs > .ph:has(+ .num) { width: 170px; }
       .fo-notes { width: 100%; gap: 14px; }
+      .fo-notes.num { grid-template-columns: 1fr 1fr; gap: 16px 12px; }
+      .fo-notes.num > div { gap: 10px; }
       .fo-notes .h3 { margin-bottom: 2px; }
     }
     .hof { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-content: center; }
@@ -985,7 +1001,7 @@
 <div class="slide col" style="justify-content:center;">
   <div class="w mx">
     <div class="label">AI</div>
-    <div class="h1" style="margin-bottom:56px;">We ship with AI at every step.</div>
+    <div class="h1" style="margin-bottom:56px;">We ship with <span class="ai-accent">AI</span> at every step.</div>
     <ol class="aimap">
       <li class="aimap-step" style="--i:0;">
         <div class="ptl-dot">01</div>
@@ -1027,22 +1043,19 @@
     <div class="h1" style="margin-bottom:32px;">How I work with design systems.</div>
     <div class="g3">
       <div class="card col ds-card" style="gap:10px;">
-        <svg class="ds-pic" viewBox="0 0 320 180" aria-hidden="true"><rect class="d" x="20" y="18" width="32" height="30" rx="5"/><rect class="d" x="60" y="18" width="32" height="30" rx="5"/><rect class="d" x="100" y="18" width="32" height="30" rx="5"/><rect class="d" x="140" y="18" width="32" height="30" rx="5"/><rect class="d" x="180" y="18" width="32" height="30" rx="5"/><rect class="d" x="220" y="18" width="32" height="30" rx="5"/><rect class="d" x="260" y="18" width="32" height="30" rx="5"/><rect class="d" x="20" y="56" width="32" height="30" rx="5"/><rect class="d" x="60" y="56" width="32" height="30" rx="5"/><rect class="d" x="100" y="56" width="32" height="30" rx="5"/><rect class="d" x="140" y="56" width="32" height="30" rx="5"/><rect class="hi" x="180" y="56" width="32" height="30" rx="5"/><rect class="d" x="220" y="56" width="32" height="30" rx="5"/><rect class="d" x="260" y="56" width="32" height="30" rx="5"/><rect class="d" x="20" y="94" width="32" height="30" rx="5"/><rect class="d" x="60" y="94" width="32" height="30" rx="5"/><rect class="d" x="100" y="94" width="32" height="30" rx="5"/><rect class="d" x="140" y="94" width="32" height="30" rx="5"/><rect class="d" x="180" y="94" width="32" height="30" rx="5"/><rect class="d" x="220" y="94" width="32" height="30" rx="5"/><rect class="d" x="260" y="94" width="32" height="30" rx="5"/><rect class="d" x="20" y="132" width="32" height="30" rx="5"/><rect class="d" x="60" y="132" width="32" height="30" rx="5"/><rect class="d" x="100" y="132" width="32" height="30" rx="5"/><rect class="d" x="140" y="132" width="32" height="30" rx="5"/><rect class="d" x="180" y="132" width="32" height="30" rx="5"/><rect class="d" x="220" y="132" width="32" height="30" rx="5"/><rect class="d" x="260" y="132" width="32" height="30" rx="5"/><path class="ink" d="M196 65v12M190 71h12"/></svg>
-        <div style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--t3);">Contribute</div>
-        <div class="h3">Work within a large system</div>
-        <p class="body">Designed with Adobe Spectrum daily and contributed missing pieces.</p>
+        <svg class="ds-pic" viewBox="0 0 320 180" aria-hidden="true"><rect class="d" x="20" y="24" width="48" height="38" rx="7"/><rect class="d" x="78" y="24" width="48" height="38" rx="7"/><rect class="d" x="136" y="24" width="48" height="38" rx="7"/><rect class="d" x="194" y="24" width="48" height="38" rx="7"/><rect class="d" x="252" y="24" width="48" height="38" rx="7"/><rect class="d" x="20" y="70" width="48" height="38" rx="7"/><rect class="d" x="78" y="70" width="48" height="38" rx="7"/><rect class="d" x="136" y="70" width="48" height="38" rx="7"/><rect class="hi" x="194" y="70" width="48" height="38" rx="7"/><rect class="d" x="252" y="70" width="48" height="38" rx="7"/><rect class="d" x="20" y="116" width="48" height="38" rx="7"/><rect class="d" x="78" y="116" width="48" height="38" rx="7"/><rect class="d" x="136" y="116" width="48" height="38" rx="7"/><rect class="d" x="194" y="116" width="48" height="38" rx="7"/><rect class="d" x="252" y="116" width="48" height="38" rx="7"/></svg>
+        <div class="h3">Contribute</div>
+        <p class="body">Add missing pieces to Adobe Spectrum.</p>
       </div>
       <div class="card col ds-card" style="gap:10px;">
-        <svg class="ds-pic" viewBox="0 0 320 180" aria-hidden="true"><rect class="box" x="20" y="18" width="280" height="68" rx="10"/><text x="34" y="39">Monetization layer</text><rect class="m" x="34" y="50" width="44" height="24" rx="5"/><rect class="m" x="86" y="50" width="44" height="24" rx="5"/><rect class="m" x="138" y="50" width="44" height="24" rx="5"/><rect class="hi" x="190" y="50" width="44" height="24" rx="5"/><rect class="hi" x="242" y="50" width="44" height="24" rx="5"/><rect class="d" x="20" y="98" width="280" height="64" rx="10"/><text x="34" y="119">Spectrum</text><rect class="d" x="34" y="130" width="24" height="18" rx="4"/><rect class="d" x="66" y="130" width="24" height="18" rx="4"/><rect class="d" x="98" y="130" width="24" height="18" rx="4"/><rect class="d" x="130" y="130" width="24" height="18" rx="4"/><rect class="d" x="162" y="130" width="24" height="18" rx="4"/><rect class="d" x="194" y="130" width="24" height="18" rx="4"/><rect class="d" x="226" y="130" width="24" height="18" rx="4"/><rect class="d" x="258" y="130" width="24" height="18" rx="4"/></svg>
-        <div style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--t3);">Extend</div>
-        <div class="h3">Grow a shared layer</div>
-        <p class="body">Added to our monetization layer with other designers.</p>
+        <svg class="ds-pic" viewBox="0 0 320 180" aria-hidden="true"><rect class="d" x="20" y="96" width="280" height="56" rx="10"/><rect class="hi" x="20" y="30" width="280" height="56" rx="10"/></svg>
+        <div class="h3">Extend</div>
+        <p class="body">Grow our monetization layer on top of it.</p>
       </div>
       <div class="card col ds-card" style="gap:10px;">
-        <svg class="ds-pic" viewBox="0 0 320 180" aria-hidden="true"><rect class="d" x="20" y="30" width="22" height="24" rx="4"/><rect class="m" x="50" y="30" width="22" height="24" rx="4"/><rect class="d" x="80" y="30" width="22" height="24" rx="4"/><rect class="d" x="20" y="62" width="22" height="24" rx="4"/><rect class="d" x="50" y="62" width="22" height="24" rx="4"/><rect class="d" x="80" y="62" width="22" height="24" rx="4"/><rect class="d" x="20" y="94" width="22" height="24" rx="4"/><rect class="d" x="50" y="94" width="22" height="24" rx="4"/><rect class="m" x="80" y="94" width="22" height="24" rx="4"/><rect class="m" x="20" y="126" width="22" height="24" rx="4"/><rect class="d" x="50" y="126" width="22" height="24" rx="4"/><rect class="d" x="80" y="126" width="22" height="24" rx="4"/><path class="ln" d="M116 90h22M132 84l6 6-6 6"/><rect class="box" x="152" y="18" width="148" height="144" rx="10"/><rect class="m" x="166" y="32" width="54" height="18" rx="9"/><rect class="m" x="228" y="32" width="58" height="18" rx="4"/><rect class="hi" x="166" y="62" width="120" height="24" rx="5"/><path class="ln" d="M166 86v57a5 5 0 0 0 5 5h110a5 5 0 0 0 5-5V86M166 107h120M166 128h120M206 86v62M246 86v62"/></svg>
-        <div style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--t3);">Curate</div>
-        <div class="h3">Run a contained system</div>
-        <p class="body">Picked a small Spectrum set for paywalls that teams can add to.</p>
+        <svg class="ds-pic" viewBox="0 0 320 180" aria-hidden="true"><rect class="box" x="56" y="24" width="208" height="130" rx="14"/><rect class="hi" x="76" y="70" width="48" height="38" rx="7"/><rect class="hi" x="134" y="70" width="48" height="38" rx="7"/><rect class="hi" x="192" y="70" width="48" height="38" rx="7"/></svg>
+        <div class="h3">Curate</div>
+        <p class="body">Pick a small set for paywalls.</p>
       </div>
     </div>
   </div>
@@ -1327,23 +1340,18 @@
   </div>
 </div>
 
-<!-- 6b · CS1 PROBLEM IMAGE ──────────────────── -->
-<div class="slide media-slide col" style="justify-content:center; padding:80px 64px 40px; gap:12px;">
-  <div style="flex-shrink:0;">
+<!-- 6b · CS1 PROBLEM IMAGE, mobile ── -->
+<div class="slide dsn col">
+  <div class="dsn-head">
     <div class="label">Before</div>
     <div class="h2">The old checkout experience.</div>
   </div>
-  <div class="img-grid-3" style="flex:1; min-height:0; display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:start;">
-    <div style="display:flex;flex-direction:column;gap:8px;min-height:0;">
-      <div style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--t3);">Step 1 — Email</div>
-      <img data-src="portfolio/assets/images/ng-old-1.webp" alt="Email step" class="contain-img" style="width:100%;height:auto;border-radius:8px;display:block;box-shadow:0 8px 40px rgba(0,0,0,0.6);">
-    </div>
-    <div style="display:flex;flex-direction:column;gap:8px;min-height:0;">
-      <div style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--t3);">Step 2 — Payment</div>
-      <img data-src="portfolio/assets/images/ng-old-2.webp" alt="Payment step" class="contain-img" style="width:100%;height:auto;border-radius:8px;display:block;box-shadow:0 8px 40px rgba(0,0,0,0.6);">
-    </div>
+  <div class="phs cap">
+    <figure><figcaption>Payment, top</figcaption><div class="ph"><img data-src="portfolio/assets/images/ng-old-m-top.webp" alt="Top of the old mobile payment page"></div></figure>
+    <figure><figcaption>Payment, rest</figcaption><div class="ph"><img data-src="portfolio/assets/images/ng-old-m-rest.webp" alt="Rest of the old mobile payment page, with the cart, terms and button"></div></figure>
   </div>
 </div>
+
 
 <!-- 8b1 · CS2 DATA ─────────────────────────────── -->
 <div class="slide col" style="justify-content:center; padding:72px 64px 40px;">
@@ -1718,70 +1726,32 @@
   </div>
 </div>
 
-<!-- 9f · CS1 TOKENIZED COMPONENTS ─── -->
-<div class="slide col" style="justify-content:center;">
-  <div class="w mx">
+<!-- 9f · CS1 TOKENIZED COMPONENTS, mobile ── -->
+<div class="slide dsn col">
+  <div class="dsn-head">
     <div class="label">Developer handoff, Adobe specs</div>
-    <div class="h2" style="margin-bottom:28px;">One order summary, ten variants, all built on tokens.</div>
-    <div class="tk">
-      <div class="tk-card">
-        <div class="tk-title"><b>Order summary</b><span class="tk-n">1</span></div>
-        <div class="tk-gap" style="height:24px;">24<span class="tk-n r">5</span></div>
-        <div class="tk-prod"><svg width="46" height="46" aria-hidden="true" viewBox="36 0 29.0436 28.2586" style="flex-shrink:0; border-radius:7px; box-shadow:0 2px 6px rgba(0,0,0,0.35);" xmlns="http://www.w3.org/2000/svg"><mask id="tk-ps-mask0" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="36" y="0" width="30" height="29"><path d="M65.0436 0H36V28.2586H65.0436V0Z" fill="white"/></mask><g mask="url(#tk-ps-mask0)"><path d="M59.8051 0H41.2386C38.3454 0 36 2.28201 36 5.09702V23.1616C36 25.9766 38.3454 28.2586 41.2386 28.2586H59.8051C62.6982 28.2586 65.0436 25.9766 65.0436 23.1616V5.09702C65.0436 2.28201 62.6982 0 59.8051 0Z" fill="#001E36"/><path d="M46.079 7.82812C49.86 7.82812 51.9899 9.54981 51.9899 12.4384C51.9899 15.8086 49.1017 17.1639 46.3964 17.1639H44.5677V20.8062H40.8673V7.82812H46.0844H46.079ZM44.5677 10.9052V14.0817H46.1974C47.3322 14.0817 48.1283 13.6368 48.1283 12.5117C48.1283 11.486 47.4505 10.9052 46.278 10.9052H44.5677Z" fill="#31A8FF"/><path d="M52.9043 20.1654L52.9258 17.1616C53.98 17.8419 55.4537 18.2658 56.4702 18.2658C57.1641 18.2658 57.4867 18.0722 57.4867 17.7215C57.4867 17.3343 57.0511 17.1774 56.2121 16.9261C54.5985 16.4604 52.829 15.822 52.829 13.7706C52.829 11.7192 54.5985 10.5156 57.1694 10.5156C58.385 10.5156 59.3799 10.6883 60.2566 11.0599L60.2351 13.9276C59.5413 13.5194 58.1645 13.1531 57.2716 13.1531C56.6154 13.1531 56.3573 13.3467 56.3573 13.6397C56.3573 13.9904 56.6746 14.0846 57.6319 14.3776C59.4821 14.9219 61.0365 15.5028 61.0365 17.6117C61.0365 19.7207 59.3423 20.9818 56.6961 20.9818C55.3031 20.9818 53.9908 20.7516 52.915 20.1706L52.9043 20.1654Z" fill="#31A8FF"/></g></svg><div><b>Photoshop</b><small>1 license</small><small style="color:#2d7d4f;">30-day free trial</small></div><div class="tk-price">US$22.99/mo<small style="color:#6b6b6b;">incl. tax</small></div><span class="tk-n">2</span><span class="tk-n r">3</span></div>
-        <div class="tk-gap" style="height:16px;">16</div>
-        <div class="tk-prod"><svg width="46" height="46" aria-hidden="true" viewBox="0 0 29.0464 28.5085" style="flex-shrink:0; border-radius:7px; box-shadow:0 2px 6px rgba(0,0,0,0.35);" xmlns="http://www.w3.org/2000/svg"><path d="M5.13497 0H23.9114C26.7642 0 29.0464 2.32291 29.0464 5.22655V23.2819C29.0464 26.1856 26.7642 28.5085 23.9114 28.5085H5.13497C2.28218 28.5085 0 26.1856 0 23.2819V5.22655C0 2.32291 2.28218 0 5.13497 0Z" fill="#B30B00"/><path d="M23.3408 16.4696C21.9922 15.0441 18.3096 15.6249 17.4279 15.7305C16.1311 14.4634 15.2494 12.9324 14.9381 12.4045C15.4049 10.979 15.7162 9.55363 15.768 8.02261C15.768 6.70278 15.2494 5.27734 13.7971 5.27734C13.2783 5.27734 12.8115 5.59411 12.5521 6.01645C11.9298 7.12512 12.1891 9.34245 13.1746 11.6126C12.6041 13.2491 12.0854 14.833 10.633 17.631C9.12887 18.2646 5.96485 19.7428 5.70559 21.3265C5.60177 21.8017 5.75745 22.2768 6.12053 22.6464C6.48361 22.9632 6.95039 23.1215 7.41718 23.1215C9.3364 23.1215 11.2036 20.4291 12.5003 18.1589C13.5895 17.7894 15.3012 17.2614 17.0129 16.9448C19.0357 18.7397 20.7993 19.0036 21.733 19.0036C22.9778 19.0036 23.4445 18.4757 23.6002 18.0006C23.8596 17.4727 23.7039 16.8919 23.3408 16.4696ZM22.0442 17.3671C21.9922 17.7366 21.5254 18.1062 20.6956 17.895C19.71 17.631 18.8283 17.1559 18.0503 16.5224C18.7245 16.4167 20.2288 16.2584 21.318 16.4696C21.733 16.5752 22.1479 16.8391 22.0442 17.3671ZM13.3821 6.4916C13.4858 6.33321 13.6414 6.22763 13.7971 6.22763C14.2638 6.22763 14.3675 6.80836 14.3675 7.28349C14.3157 8.39216 14.1083 9.50082 13.7452 10.5567C12.9672 8.44496 13.1227 6.96673 13.3821 6.4916ZM13.2783 16.7335C13.6934 15.8888 14.2638 14.4106 14.4714 13.7772C14.9382 14.569 15.7162 15.5192 16.1311 15.9416C16.1311 15.9944 14.5232 16.3112 13.2783 16.7335ZM10.2181 18.8453C9.02516 20.8514 7.78025 22.1185 7.10595 22.1185C7.00224 22.1185 6.89854 22.0657 6.79483 22.0129C6.63916 21.9074 6.58731 21.7489 6.63916 21.5378C6.79484 20.7986 8.14333 19.7956 10.2181 18.8453Z" fill="white"/></svg><div><b>Acrobat Pro</b><small>1 license</small></div><div class="tk-price">US$22.99/mo<small style="color:#6b6b6b;">incl. tax</small></div></div>
-        <div class="tk-gap" style="height:24px;">24</div>
-        <div class="tk-line"><span class="tk-n">4</span></div>
-        <div class="tk-gap" style="height:24px;">24</div>
-        <div class="tk-row"><span>Order number</span><span>ADB0 4721 0291</span></div>
-        <div class="tk-gap" style="height:12px;">12</div>
-        <div class="tk-row"><span>Email</span><span>alex@gmail.com</span></div>
-        <div class="tk-gap" style="height:12px;">12</div>
-        <div class="tk-row"><span>Payment method</span><span>VISA ending in 8247</span></div>
-      </div>
-      <div class="tk-list">
-      <div><span class="tk-n">1</span><div><div class="h3">Title</div><p class="body">Title 2 type style, section header color</p></div></div>
-      <div><span class="tk-n">2</span><div><div class="h3">Trial message</div><p class="body">Detail type style, positive color</p></div></div>
-      <div><span class="tk-n">3</span><div><div class="h3">Price</div><p class="body">Body text color, metadata color for tax</p></div></div>
-      <div><span class="tk-n">4</span><div><div class="h3">Divider</div><p class="body">Shared divider color, 2px stroke</p></div></div>
-      <div><span class="tk-n">5</span><div><div class="h3">Spacing</div><p class="body">24, 16, 12 desktop. 16, 12 mobile</p></div></div>
-      </div>
+    <div class="h2">One order summary, ten variants, all built on tokens.</div>
+  </div>
+  <div class="phs">
+    <div class="ph"><img data-src="portfolio/assets/images/spec-m-page.webp" alt="Mobile order confirmation from the Adobe specs, with the order summary highlighted"><svg class="fo sp" viewBox="0 0 390 844" aria-hidden="true"><path d="M0 0h390v844H0z M32 432h326a16 16 0 0 1 16 16v292a16 16 0 0 1-16 16H32a16 16 0 0 1-16-16V448a16 16 0 0 1 16-16z" fill="#000" fill-opacity=".5" fill-rule="evenodd"/><rect x="17" y="594" width="15" height="146" fill="#7c4dff" fill-opacity=".25"/><rect x="358" y="594" width="15" height="146" fill="#7c4dff" fill-opacity=".25"/><circle cx="188" cy="460" r="13" fill="#7c4dff"/><text x="188" y="464.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">1</text><circle cx="210" cy="550" r="13" fill="#7c4dff"/><text x="210" y="554.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">2</text><circle cx="252" cy="508" r="13" fill="#7c4dff"/><text x="252" y="512.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">3</text><circle cx="374" cy="667" r="13" fill="#7c4dff"/><text x="374" y="671.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">4</text></svg></div>
+    <div class="fo-notes num">
+      <div><span class="tk-n">1</span><div><div class="h3">Title</div><p class="body">Section header color</p></div></div>
+      <div><span class="tk-n">2</span><div><div class="h3">Trial message</div><p class="body">Positive color</p></div></div>
+      <div><span class="tk-n">3</span><div><div class="h3">Price</div><p class="body">Body text color</p></div></div>
+      <div><span class="tk-n">4</span><div><div class="h3">Padding</div><p class="body">16px on mobile</p></div></div>
     </div>
   </div>
 </div>
 
-<!-- CS1 DEV HANDOFF · crops of the original Adobe specs ── -->
+<!-- CS1 DEV HANDOFF, mobile · pieces of the original Adobe specs ── -->
 <div class="slide dsn col">
   <div class="dsn-head">
     <div class="label">Developer handoff, Adobe specs</div>
     <div class="h2">Developers get the rules, not just the screens.</div>
-    <p class="body">The spec covers what can change, how it behaves, and what to avoid.</p>
   </div>
-  <div class="hof">
-    <section class="hof-parts">
-      <h3>What can change</h3>
-      <div><img data-src="portfolio/assets/images/spec-parts.webp" alt="Action module spec with fixed parts in purple and flexible parts in pink">
-      <p class="hof-key"><span><i style="background:#CFC6F7"></i>Fixed</span><span><i style="background:#F3BFD9"></i>Flexible</span></p></div>
-      <dl>
-        <div><dt>Heading</dt><dd>Required. The text can change, the position and color can’t.</dd></div>
-        <div><dt>Body copy</dt><dd>Optional. Used when the heading needs context.</dd></div>
-        <div><dt>Content area</dt><dd>Takes text, images or motion.</dd></div>
-        <div><dt>Buttons</dt><dd>Optional. They come after the content.</dd></div>
-      </dl>
-    </section>
-    <section>
-      <h3>States</h3>
-      <figure><figcaption>Baseline</figcaption><img data-src="portfolio/assets/images/spec-baseline.webp" alt="Action module, baseline"></figure>
-      <figure><figcaption>Error</figcaption><img data-src="portfolio/assets/images/spec-error.webp" alt="Action module, error"></figure>
-      <figure><figcaption>Loading</figcaption><img data-src="portfolio/assets/images/spec-loading.webp" alt="Action module, loading"></figure>
-    </section>
-    <section>
-      <h3>Do and don’t</h3>
-      <figure><figcaption><b class="ok">✓ Do</b> Let long headings wrap.</figcaption><img data-src="portfolio/assets/images/spec-do-wrap.webp" alt="Action module with a two line heading"></figure>
-      <figure><figcaption><b class="no">✕ Don’t</b> Reduce the side padding.</figcaption><img data-src="portfolio/assets/images/spec-dont-padding.webp" alt="Action module with text touching the edges"></figure>
-      <p class="hof-note"><b class="no">✕ Don’t</b> Shrink it below 250px wide.</p>
-      <p class="hof-note"><b class="no">✕ Don’t</b> Stretch it on bigger screens.</p>
-    </section>
+  <div class="phs cap">
+    <figure><figcaption><b class="ok">✓ Do</b> Fill the width.</figcaption><div class="ph"><img data-src="portfolio/assets/images/spec-m-do.webp" alt="Mobile confirmation with the action module at full width"></div></figure>
+    <figure><figcaption><b class="no">✕ Don’t</b> Go below 250px.</figcaption><div class="ph"><img data-src="portfolio/assets/images/spec-m-dont.webp" alt="Mobile confirmation with the action module too narrow"></div></figure>
   </div>
 </div>
 
@@ -1797,18 +1767,15 @@
   </div>
 </div>
 
-<!-- NEW 1 · ONE CART ── -->
+<!-- NEW 1 · ONE CART, mobile ── -->
 <div class="slide dsn col">
   <div class="dsn-head">
     <div class="label">Design System, 2026 rebuild</div>
     <div class="h2">One cart component for trials and purchases.</div>
-    <p class="body">It adapts to the offer and the step. Same parts, same tokens.</p>
   </div>
-  <div class="dsn-row four">
-    <figure><figcaption>Trial, email step</figcaption><img data-src="portfolio/assets/images/ds-cart-email-trial.webp" alt="Cart for a free trial on the email step"></figure>
-    <figure><figcaption>Purchase, email step</figcaption><img data-src="portfolio/assets/images/ds-cart-email-buy.webp" alt="Cart for a purchase on the email step"></figure>
-    <figure><figcaption>Trial, payment step</figcaption><img data-src="portfolio/assets/images/ds-cart-payment-trial.webp" alt="Cart for a free trial on the payment step"></figure>
-    <figure><figcaption>Purchase, payment step</figcaption><img data-src="portfolio/assets/images/ds-cart-payment-buy.webp" alt="Cart for a purchase on the payment step"></figure>
+  <div class="phs cap">
+    <figure><figcaption>Trial</figcaption><div class="ph"><img data-src="portfolio/assets/images/ds-m-cart-trial.webp" alt="Mobile checkout with the cart for a free trial"></div></figure>
+    <figure><figcaption>Purchase</figcaption><div class="ph"><img data-src="portfolio/assets/images/ds-m-cart-buy.webp" alt="Mobile checkout with the same cart for a purchase"></div></figure>
   </div>
 </div>
 
