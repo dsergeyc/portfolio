@@ -303,6 +303,37 @@
       .ptl-cols { grid-template-columns: 1fr; gap: 10px; }
     }
 
+    /* ── AI PROCESS MAP ───────────────────── */
+    /* One line runs through every step; markers match the .ptl-dot timeline. Turns vertical on narrow screens. */
+    .aimap { display: grid; grid-template-columns: repeat(5,1fr); width: 100%; list-style: none; }
+    .aimap-step { position: relative; padding-right: 28px; }
+    .aimap-step:last-child { padding-right: 0; }
+    .aimap-step .ptl-dot { position: relative; z-index: 1; margin-bottom: 24px; color: var(--t1); border-color: rgba(255,255,255,0.3); }
+    .aimap-step:not(:last-child)::before {
+      content: ''; position: absolute; left: 38px; right: 0; top: 18.5px; height: 1px;
+      background: rgba(255,255,255,0.3); transform: scaleX(0); transform-origin: left;
+    }
+    .aimap-step .h3 { margin-bottom: 8px; }
+    .aimap-step .body { text-wrap: balance; }
+    .slide.active .aimap-step::before {
+      transform: none; transition: transform 450ms cubic-bezier(0.22,1,0.36,1);
+      transition-delay: calc(250ms + var(--i) * 180ms);
+    }
+    @media (max-width: 960px) {
+      .aimap { grid-template-columns: 1fr; }
+      .aimap-step { padding: 0 0 28px 62px; }
+      .aimap-step:last-child { padding-bottom: 0; }
+      .aimap-step .ptl-dot { position: absolute; left: 0; top: 0; margin: 0; }
+      .aimap-step .h3 { padding-top: 7px; margin-bottom: 4px; }
+      .aimap-step:not(:last-child)::before {
+        left: 18.5px; right: auto; top: 38px; bottom: 0; width: 1px; height: auto;
+        transform: scaleY(0); transform-origin: top;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .aimap-step:not(:last-child)::before { transform: none; transition: none; }
+    }
+
     /* ── HIGHLIGHT ────────────────────────── */
     .hl {
       background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.03) 100%);
@@ -885,6 +916,41 @@
         </ul>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- 4b-2 · AI, PROCESS MAP (alternative to 4b, keep one) ── -->
+<div class="slide col" style="justify-content:center;">
+  <div class="w mx">
+    <div class="label">AI</div>
+    <div class="h1" style="margin-bottom:56px;">We use AI at every step.</div>
+    <ol class="aimap">
+      <li class="aimap-step" style="--i:0;">
+        <div class="ptl-dot">01</div>
+        <div class="h3">Discover</div>
+        <p class="body">Synthesize research and pull out patterns</p>
+      </li>
+      <li class="aimap-step" style="--i:1;">
+        <div class="ptl-dot">02</div>
+        <div class="h3">Define</div>
+        <p class="body">Spot funnel friction and rank hypotheses</p>
+      </li>
+      <li class="aimap-step" style="--i:2;">
+        <div class="ptl-dot">03</div>
+        <div class="h3">Design</div>
+        <p class="body">Generate variants from design system components</p>
+      </li>
+      <li class="aimap-step" style="--i:3;">
+        <div class="ptl-dot">04</div>
+        <div class="h3">Build</div>
+        <p class="body">Write code, fix bugs, and push to production</p>
+      </li>
+      <li class="aimap-step" style="--i:4;">
+        <div class="ptl-dot">05</div>
+        <div class="h3">Review</div>
+        <p class="body">Audit designs and run QA</p>
+      </li>
+    </ol>
   </div>
 </div>
 
