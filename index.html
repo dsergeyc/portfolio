@@ -384,6 +384,51 @@
     .slide .ov img { display: block; flex-shrink: 0; width: 100%; max-width: none; max-height: none; height: auto; aspect-ratio: 3852 / 2500; margin: auto 0; border-radius: 0 !important; }
     .fo.sp rect { stroke: none; fill: #7c4dff; }
     .fo.sp circle { fill: #7c4dff; stroke: none; }
+    .fg { background: #1E1E1E; border: 1px solid #444; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+    .fg-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 20px; border-bottom: 1px solid #444; font-size: 15px; }
+    .fg-bar b { font-weight: 600; color: #fff; } .fg-bar span { color: #B3B3B3; font-size: 14px; }
+    .slide [class^="fg"] img { display: block; width: 100%; height: auto; border-radius: 0 !important; }
+    .slide.dsn small svg { flex-shrink: 0; }
+    .fg-two { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1.25fr); align-content: center; justify-content: center; width: 100%; max-width: max(760px, calc((100vh - 300px) * 2.25)); margin: 0 auto; }
+    .fg-sets { flex: 1; padding: 16px 20px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .fg-sets small, .fg-set > small, .fg-cell small { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: #B18CFF; margin-bottom: 7px; }
+    .slide .fg-sets img { border-radius: 8px !important; }
+    .fg-link { position: relative; align-self: center; height: 2px; background: #B18CFF; }
+    .fg-link::before, .fg-link::after { content: ''; position: absolute; top: -4px; width: 10px; height: 10px; border-radius: 50%; background: #B18CFF; } .fg-link::before { left: -5px; } .fg-link::after { right: -5px; }
+    .fg-scr { flex: 1; padding: 16px 20px 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-content: center; }
+    .fg-scr figure, .fg-path figure, .fg-set figure { margin: 0; min-width: 0; }
+    .fg-scr figcaption { font-size: 13px; color: #B3B3B3; margin-bottom: 7px; }
+    .slide .fg-scr img { aspect-ratio: 390 / 844; border-radius: 10px !important; }
+    .fg-path { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 44px; align-content: center; width: 100%; max-width: 1240px; margin: 0 auto; }
+    .fg-path figcaption { font-size: 17px; font-weight: 500; color: var(--t1); margin-bottom: 14px; text-align: center; }
+    .fg-path figure { position: relative; }
+    .fg-path figure + figure::before { content: ''; position: absolute; left: -36px; width: 28px; height: 2px; background: #3B63FB; bottom: min(139px, 14vh + 9px); }
+    .fg-cell { height: min(280px, 28vh + 20px); background: #1E1E1E; border: 1px solid #444; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px; text-align: center; }
+    .fg-cell > i { width: 84px; height: 84px; border-radius: 50%; background: #3B63FB; margin-bottom: 8px; }
+    .fg-cell b { font-size: 17px; font-weight: 600; color: #fff; }
+    .fg-cell .chip { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; background: #383838; border: 1px solid #505050; border-radius: 6px; padding: 7px 10px; white-space: nowrap; } .fg-cell .chip i { width: 16px; height: 16px; border-radius: 4px; background: #3B63FB; flex-shrink: 0; }
+    .fg-cell code { font: 500 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: #B3B3B3; }
+    .fg-cell.lt { background: #fff; border-color: #fff; } .fg-cell.lt small { color: #7A3FF2; margin: 0; }
+    .slide .fg-cell.lt img { width: 84%; }
+    .fg-cell.full { padding: 0; justify-content: flex-start; background: #F5F5F5; } .slide .fg-cell.full img { width: 100%; }
+    .fg-st { flex: 1; min-height: 0; display: flex; gap: 56px; align-items: center; justify-content: center; }
+    .fg-stl { width: min(760px, 62%); display: grid; gap: 24px; }
+    .fg-set > small { font-size: 15px; }
+    .fg-set > div { background: #fff; border: 1.5px dashed #9747FF; border-radius: 12px; padding: 18px 20px; display: grid; gap: 14px 20px; }
+    .g3s { grid-template-columns: repeat(3, 1fr); } .g5s { grid-template-columns: repeat(5, 1fr); }
+    .fg-set figcaption { font-size: 13px; color: #5C5C5C; margin-top: 4px; } .g5s figcaption { text-align: center; }
+    .fg-ax { flex: 1; min-height: 0; display: flex; gap: 64px; align-items: center; justify-content: center; }
+    .fg-foc { flex-shrink: 0; width: min(330px, calc((100vh - 270px) * 0.51)); background: #EBEBEB; border-radius: 14px; padding: 14px 10px; }
+    .fg-ax .fg { width: min(620px, 55%); }
+    .fg-ax dl { margin: 0; } .fg-ax dl > div { padding: 18px 20px; } .fg-ax dl > div + div { border-top: 1px solid #444; }
+    .fg-ax dt { font-size: 14px; color: #B3B3B3; margin-bottom: 5px; } .fg-ax dd { margin: 0; font-size: 18px; line-height: 1.4; color: #fff; }
+    @media (max-width: 960px) {
+      .fg-two { grid-template-columns: minmax(0, 440px); max-width: none; grid-auto-rows: max-content; } .fg-sets > div:nth-child(3) { display: none; } .fg-link { width: 2px; height: 32px; justify-self: center; } .fg-link::before { left: -4px; top: -5px; } .fg-link::after { right: -4px; top: auto; bottom: -5px; }
+      .fg-path { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 44px; max-width: 620px; } .fg-path figure:nth-child(3)::before { display: none; }
+      .fg-cell { height: 290px; }
+      .fg-st { gap: 28px; } .fg-set > div { padding: 14px; gap: 10px 12px; } .g5s { grid-template-columns: repeat(3, 1fr); }
+      .fg-ax { gap: 28px; } .fg-foc { width: 280px; }
+    }
     .ai-accent { background: linear-gradient(90deg, #7c9dff, #c08bff); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .fo-notes { width: 300px; display: grid; gap: 28px; margin-left: 24px; }
     .fo-notes .h3 { margin-bottom: 6px; }
@@ -405,6 +450,15 @@
       .phs.cap .ph { width: calc((100vw - 50px) / 2); }
       .phs.cap figure { width: calc((100vw - 50px) / 2); }
       .phs.cap.tri { gap: 8px; }
+      .fg-bar { padding: 9px 14px; font-size: 14px; } .fg-bar span { font-size: 13px; }
+      .fg-sets { padding: 10px 14px 14px; gap: 8px; } .fg-sets small { margin-bottom: 4px; font-size: 12px; }
+      .fg-scr { padding: 10px 14px 14px; gap: 10px; } .fg-scr figcaption { font-size: 12px; margin-bottom: 4px; } .fg-link { height: 22px; }
+      .slide .fg-scr img { aspect-ratio: auto; height: min(190px, 23vh); object-fit: cover; object-position: top; }
+      .fg-path { gap: 22px 28px; } .fg-path figcaption { font-size: 15px; margin-bottom: 8px; } .fg-path figure + figure::before { left: -24px; width: 20px; }
+      .fg-cell { height: min(190px, 24vh); padding: 8px; } .fg-path figure + figure::before { bottom: min(94px, 12vh); } .fg-cell > i { width: 60px; height: 60px; margin-bottom: 2px; } .fg-cell .chip { font-size: 11px; padding: 5px 6px; gap: 5px; } .fg-cell code { font-size: 11px; overflow-wrap: anywhere; }
+      .fg-st { flex-direction: column; gap: 18px; } .fg-stl { width: 100%; gap: 14px; } .fg-set > div { padding: 10px; gap: 6px 10px; } .fg-set figcaption { font-size: 12px; margin-top: 2px; } .fg-st .ph { display: none; }
+      .fg-ax { flex-direction: column; gap: 16px; } .fg-ax .fg { width: 100%; } .fg-foc { width: min(200px, calc((100vh - 545px) * 0.51)); padding: 8px 6px; }
+      .fg-ax dl > div { padding: 9px 14px; } .fg-ax dt { font-size: 12px; margin-bottom: 2px; } .fg-ax dd { font-size: 14px; }
       .tv { --w: min(270px, calc((100vh - 540px) * 1.1)); gap: 16px; } .tv-panel { grid-template-rows: 40px repeat(4, auto); min-height: max-content; }
       .tv-row { padding: 8px 14px; gap: 12px; } .tv-top { padding: 0 14px; }
       .tv-row b { font-size: 12px; padding: 1px 7px; } .tv-row small { font-size: 12px; margin-bottom: 2px; } .tv-row code { font-size: 13px; }
@@ -1834,6 +1888,84 @@
     <div class="h2">The full spec, from layout to accessibility.</div>
   </div>
   <div class="ov scrollable"><img data-src="portfolio/assets/images/spec-overview.webp" alt="Four Adobe spec boards seen from above: page level, order summary, action module, and accessibility"></div>
+</div>
+
+<!-- FIGMA VERSION 1 · TWO LINKED FILES ── -->
+<div class="slide dsn col">
+  <div class="dsn-head">
+    <div class="label">Design System, 2026 rebuild</div>
+    <div class="h2">Two Figma files, linked as one system.</div>
+    <p class="body">All 346 component instances on the main checkout page come from the library.</p>
+  </div>
+  <div class="fg-two">
+    <div class="fg">
+      <div class="fg-bar"><b>Adobe Monetization Layer</b><span>Library</span></div>
+      <div class="fg-sets">
+        <div><small><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0l3 3-3 3-3-3zM7 8l3 3-3 3-3-3zM3 4l3 3-3 3-3-3zM11 4l3 3-3 3-3-3z" fill="currentColor"/></svg>Button</small><img data-src="portfolio/assets/images/fg-set-button.webp" alt="Button component with its states"></div>
+        <div><small><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0l3 3-3 3-3-3zM7 8l3 3-3 3-3-3zM3 4l3 3-3 3-3-3zM11 4l3 3-3 3-3-3z" fill="currentColor"/></svg>Text field</small><img data-src="portfolio/assets/images/fg-set-field.webp" alt="Text field component with its states"></div>
+        <div><small><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0l3 3-3 3-3-3zM7 8l3 3-3 3-3-3zM3 4l3 3-3 3-3-3zM11 4l3 3-3 3-3-3z" fill="currentColor"/></svg>Payment methods</small><img data-src="portfolio/assets/images/fg-set-payment.webp" alt="Payment methods component with Apple Pay open and Google Pay open"></div>
+      </div>
+    </div>
+    <div class="fg-link" aria-hidden="true"><i></i></div>
+    <div class="fg">
+      <div class="fg-bar"><b>Adobe Checkout</b><span>Screens</span></div>
+      <div class="fg-scr">
+        <figure><figcaption>Email</figcaption><img data-src="portfolio/assets/images/fg-m-email.webp" alt="Mobile email step"></figure>
+        <figure><figcaption>Payment</figcaption><img data-src="portfolio/assets/images/ds-m-payment-light.webp" alt="Mobile payment step"></figure>
+        <figure><figcaption>Confirmation</figcaption><img data-src="portfolio/assets/images/ds-m-done-light.webp" alt="Mobile order confirmation"></figure>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FIGMA VERSION 2 · ONE TOKEN, END TO END ── -->
+<div class="slide dsn col">
+  <div class="dsn-head">
+    <div class="label">Design System, 2026 rebuild</div>
+    <div class="h2">One token, from the library to the screen.</div>
+    <p class="body">Change the blue once in the library, and every button follows.</p>
+  </div>
+  <div class="fg-path">
+    <figure><figcaption>Color</figcaption><div class="fg-cell"><i></i><b>blue/600</b><code>#3B63FB</code></div></figure>
+    <figure><figcaption>Token</figcaption><div class="fg-cell"><b class="chip"><i></i>action/accent/default</b><code>--ck-action-accent-default</code></div></figure>
+    <figure><figcaption>Component</figcaption><div class="fg-cell lt"><small><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0l3 3-3 3-3-3zM7 8l3 3-3 3-3-3zM3 4l3 3-3 3-3-3zM11 4l3 3-3 3-3-3z" fill="currentColor"/></svg>Button</small><img data-src="portfolio/assets/images/fg-btn-default.webp" alt="Blue Continue button"></div></figure>
+    <figure><figcaption>Screen</figcaption><div class="fg-cell lt full"><img data-src="portfolio/assets/images/fg-m-email-crop.webp" alt="Mobile email step with the blue Continue button"></div></figure>
+  </div>
+</div>
+
+<!-- FIGMA VERSION 3 · STATES ── -->
+<div class="slide dsn col">
+  <div class="dsn-head">
+    <div class="label">Design System, 2026 rebuild</div>
+    <div class="h2">Every state lives in the component.</div>
+  </div>
+  <div class="fg-st">
+    <div class="fg-stl">
+      <div class="fg-set"><small><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0l3 3-3 3-3-3zM7 8l3 3-3 3-3-3zM3 4l3 3-3 3-3-3zM11 4l3 3-3 3-3-3z" fill="currentColor"/></svg>Text field</small><div class="g3s"><figure><img data-src="portfolio/assets/images/fg-fld-empty.webp" alt="Text field, empty state"><figcaption>Empty</figcaption></figure><figure><img data-src="portfolio/assets/images/fg-fld-focus.webp" alt="Text field, focus state"><figcaption>Focus</figcaption></figure><figure><img data-src="portfolio/assets/images/fg-fld-filled.webp" alt="Text field, filled state"><figcaption>Filled</figcaption></figure><figure><img data-src="portfolio/assets/images/fg-fld-invalid.webp" alt="Text field, invalid state"><figcaption>Invalid</figcaption></figure><figure><img data-src="portfolio/assets/images/fg-fld-missing.webp" alt="Text field, missing state"><figcaption>Missing</figcaption></figure><figure><img data-src="portfolio/assets/images/fg-fld-disabled.webp" alt="Text field, disabled state"><figcaption>Disabled</figcaption></figure></div></div>
+      <div class="fg-set"><small><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0l3 3-3 3-3-3zM7 8l3 3-3 3-3-3zM3 4l3 3-3 3-3-3zM11 4l3 3-3 3-3-3z" fill="currentColor"/></svg>Button</small><div class="g5s"><figure><img data-src="portfolio/assets/images/fg-btn-default.webp" alt="Button, default state"><figcaption>Default</figcaption></figure><figure><img data-src="portfolio/assets/images/fg-btn-hover.webp" alt="Button, hover state"><figcaption>Hover</figcaption></figure><figure><img data-src="portfolio/assets/images/fg-btn-focus.webp" alt="Button, focus state"><figcaption>Focus</figcaption></figure><figure><img data-src="portfolio/assets/images/fg-btn-disabled.webp" alt="Button, disabled state"><figcaption>Disabled</figcaption></figure><figure><img data-src="portfolio/assets/images/fg-btn-loading.webp" alt="Button, loading state"><figcaption>Loading</figcaption></figure></div></div>
+    </div>
+    <div class="ph"><img data-src="portfolio/assets/images/fg-m-error.webp" alt="Mobile payment step with card number, expiry and ZIP code errors"></div>
+  </div>
+</div>
+
+<!-- FIGMA VERSION 4 · ACCESSIBILITY ── -->
+<div class="slide dsn col">
+  <div class="dsn-head">
+    <div class="label">Design System, 2026 rebuild</div>
+    <div class="h2">Accessibility is written into the file.</div>
+  </div>
+  <div class="fg-ax">
+    <div class="fg-foc"><img data-src="portfolio/assets/images/fg-m-focus.webp" alt="Mobile payment step with focus stops numbered 1 to 10"></div>
+    <div class="fg">
+      <div class="fg-bar"><b>What a screen reader says</b></div>
+      <dl>
+        <div><dt>Email step completes</dt><dd>“Enter payment info to start your free trial”</dd></div>
+        <div><dt>Subscription changes</dt><dd>The new amount due now and the next billing date</dd></div>
+        <div><dt>Card is declined</dt><dd>“Your card was declined. Check the card details, or choose another way to pay.”</dd></div>
+        <div><dt>Order completes</dt><dd>“Your free trial begins now”</dd></div>
+      </dl>
+    </div>
+  </div>
 </div>
 
 <!-- 9g · CS1 STAKEHOLDERS ───────────────────── -->
