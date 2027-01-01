@@ -305,6 +305,9 @@
 
     /* ── AI PROCESS MAP ───────────────────── */
     /* One line runs through every step; markers match the .ptl-dot timeline. Turns vertical on narrow screens. */
+    .aimap-base { margin-top: 48px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.18); }
+    .aimap-base .body { margin-top: 8px; }
+    @media (max-width: 600px) { .aimap-base { margin-top: 24px; padding-top: 20px; } }
     .aimap { display: grid; grid-template-columns: repeat(5,1fr); width: 100%; list-style: none; }
     .aimap-step { position: relative; padding-right: 28px; }
     .aimap-step:last-child { padding-right: 0; }
@@ -891,8 +894,8 @@
   </div>
 </div>
 
-<!-- 4b · AI ──────────────────────────────────── -->
-<div class="slide col" style="justify-content:center;">
+<!-- 4b · AI — parked, remove hidden-slide to restore ─── -->
+<div class="slide hidden-slide col" style="justify-content:center;">
   <div class="w mx">
     <div class="label">AI</div>
     <div class="h1" style="margin-bottom:32px;">AI is part of how we work.</div>
@@ -920,7 +923,7 @@
   </div>
 </div>
 
-<!-- 4b-2 · AI, PROCESS MAP (alternative to 4b, keep one) ── -->
+<!-- 4b-2 · AI, PROCESS MAP (replaces 4b) ── -->
 <div class="slide col" style="justify-content:center;">
   <div class="w mx">
     <div class="label">AI</div>
@@ -949,9 +952,13 @@
       <li class="aimap-step" style="--i:4;">
         <div class="ptl-dot">05</div>
         <div class="h3">Test</div>
-        <p class="body">Run QA, then set up A/B tests with <strong>an AI tool we designed</strong></p>
+        <p class="body">Run design QA and set up A/B tests</p>
       </li>
     </ol>
+    <div class="aimap-base">
+      <div class="h3">We also build what makes the team faster</div>
+      <p class="body">New processes, internal tools, skills, systems and workflows, all made with AI.</p>
+    </div>
   </div>
 </div>
 
