@@ -379,8 +379,9 @@
     .fo-notes.num > div { display: flex; gap: 14px; }
     .fo-notes .tk-n { margin-top: 2px; }
     .ff .fo-notes i { width: 22px; height: 22px; border-radius: 6px; margin-top: 3px; flex-shrink: 0; }
-    .ov { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
-    .slide .ov img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 0 !important; }
+    .ov { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; margin-bottom: -56px; padding-bottom: 96px; -webkit-mask-image: linear-gradient(#000 calc(100% - 110px), transparent calc(100% - 36px)); mask-image: linear-gradient(#000 calc(100% - 110px), transparent calc(100% - 36px)); }
+    .ov::-webkit-scrollbar { display: none; }
+    .slide .ov img { display: block; flex-shrink: 0; width: 100%; max-width: none; max-height: none; height: auto; aspect-ratio: 3852 / 2500; margin: auto 0; border-radius: 0 !important; }
     .fo.sp rect { stroke: none; fill: #7c4dff; }
     .fo.sp circle { fill: #7c4dff; stroke: none; }
     .ai-accent { background: linear-gradient(90deg, #7c9dff, #c08bff); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -1832,7 +1833,7 @@
     <div class="label">Developer handoff, Adobe specs</div>
     <div class="h2">The full spec, from layout to accessibility.</div>
   </div>
-  <div class="ov"><img data-src="portfolio/assets/images/spec-overview.webp" alt="Four Adobe spec boards seen from above: page level, order summary, action module, and accessibility"></div>
+  <div class="ov scrollable"><img data-src="portfolio/assets/images/spec-overview.webp" alt="Four Adobe spec boards seen from above: page level, order summary, action module, and accessibility"></div>
 </div>
 
 <!-- 9g · CS1 STAKEHOLDERS ───────────────────── -->
@@ -2377,6 +2378,7 @@
     slides[cur].classList.remove('active');
     slides[n].classList.add('active');
     slides[n].scrollTop = 0;
+    slides[n].querySelectorAll('.scrollable').forEach(s => { s.scrollTop = 0; });
     cur = n;
     dismissHint();
     history.replaceState(null, '', cur === 0 ? location.pathname : '#' + cur);
