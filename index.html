@@ -373,6 +373,8 @@
       .ph { width: calc((100vw - 50px) / 2); border-radius: 16px; }
       .phs.cap .ph { width: calc((100vw - 50px) / 2); }
       .phs.cap figure { width: calc((100vw - 50px) / 2); }
+      .phs.cap.tri { gap: 8px; }
+      .phs.cap.tri .ph, .phs.cap.tri figure { width: calc((100vw - 52px) / 3); }
       .phs figcaption { font-size: 13px; margin-bottom: 10px; white-space: nowrap; }
       .phs > .ph:has(+ .num) { width: 170px; }
       .fo-notes { width: 100%; gap: 14px; }
@@ -1707,8 +1709,8 @@
     <div class="h2">Developers get the rules, not just the screens.</div>
   </div>
   <div class="phs cap">
-    <figure><figcaption><b class="ok">✓ Do</b> Fill the width.</figcaption><div class="ph"><img data-src="portfolio/assets/images/spec-m-do.webp" alt="Mobile confirmation with the action module at full width"></div></figure>
-    <figure><figcaption><b class="no">✕ Don’t</b> Go below 250px.</figcaption><div class="ph"><img data-src="portfolio/assets/images/spec-m-dont.webp" alt="Mobile confirmation with the action module too narrow"></div></figure>
+    <figure><figcaption>If the user is new</figcaption><div class="ph"><img data-src="portfolio/assets/images/spec-m-rule-new.webp" alt="Confirmation for a new user: create a password"></div></figure>
+    <figure><figcaption>If it’s a team</figcaption><div class="ph"><img data-src="portfolio/assets/images/spec-m-rule-team.webp" alt="Confirmation for a team: assign licenses"></div></figure>
   </div>
 </div>
 
@@ -1728,11 +1730,12 @@
 <div class="slide dsn col">
   <div class="dsn-head">
     <div class="label">Design System, 2026 rebuild</div>
-    <div class="h2">One cart component for trials and purchases.</div>
+    <div class="h2">One cart component for trials, purchases, and teams.</div>
   </div>
-  <div class="phs cap">
+  <div class="phs cap tri">
     <figure><figcaption>Trial</figcaption><div class="ph"><img data-src="portfolio/assets/images/ds-m-cart-trial.webp" alt="Mobile checkout with the cart for a free trial"></div></figure>
     <figure><figcaption>Purchase</figcaption><div class="ph"><img data-src="portfolio/assets/images/ds-m-cart-purchase.webp" alt="Mobile checkout with the same cart for a purchase"></div></figure>
+    <figure><figcaption>Team</figcaption><div class="ph"><img data-src="portfolio/assets/images/ds-m-cart-team.webp" alt="Mobile checkout with the same cart for a team, with a license picker"></div></figure>
   </div>
 </div>
 
