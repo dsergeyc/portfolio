@@ -333,15 +333,18 @@
     .dsn-row.three { grid-template-columns: repeat(3, 1fr); gap: 28px; }
     .dsn-row figcaption { font-size: 15px; font-weight: 500; color: var(--t2); margin-bottom: 12px; }
     .slide .dsn-row img { display: block; width: 100%; height: auto; border-radius: 12px !important; }
-    .uf { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.55fr 1fr; gap: 56px; align-items: center; }
+    .uf { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1.7fr; gap: 72px; align-items: center; }
     .uf figure { margin: 0; }
-    .slide .uf img { display: block; width: 100%; height: auto; border-radius: 14px !important; }
+    .slide .uf img { display: block; width: 100%; height: auto; border-radius: 10px !important; }
     .uf figcaption { font-size: 15px; color: var(--t2); margin-top: 14px; }
-    .uf-row { display: grid; grid-template-columns: 0.8fr 1fr 1fr; gap: 12px; align-items: center; padding: 18px 0; border-top: 1px solid rgba(255,255,255,0.14); font-size: 17px; color: var(--t2); }
-    .uf-row b { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; }
-    .uf-row.on, .uf-row.on b { color: var(--t1); }
-    .uf-row.on b { color: #4CC38A; }
-    .uf-row.uf-top { border: 0; padding: 0 0 12px; font-size: 14px; }
+    .uf-row { display: grid; grid-template-columns: 76px 1fr 28px 1fr 28px 1fr; align-items: center; margin-bottom: 16px; font-size: 17px; color: var(--t2); }
+    .uf-row b { border: 1px solid rgba(255,255,255,0.16); border-radius: 10px; padding: 20px 4px; text-align: center; font-size: 28px; font-weight: 600; letter-spacing: -0.02em; }
+    .uf-row i { height: 1px; background: rgba(255,255,255,0.28); }
+    .uf-row i.skip { grid-column: 2 / 4; background: #4CC38A; }
+    .uf-row.on { color: var(--t1); }
+    .uf-row.on b { color: #4CC38A; border-color: rgba(76,195,138,0.55); }
+    .uf-row.uf-top { margin-bottom: 12px; font-size: 15px; text-align: center; }
+    .uf-row.uf-top i { background: none; }
     .uf-data p { font-size: 14px; line-height: 1.5; color: var(--t2); margin: 14px 0 0; }
     .phs { flex: 1; min-height: 0; display: flex; gap: 48px; align-items: center; justify-content: center; }
     .ph { position: relative; flex-shrink: 0; width: min(300px, calc((100vh - 290px) * 0.462)); aspect-ratio: 390 / 844; border-radius: 26px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,0.22); }
@@ -363,7 +366,8 @@
     .fo-notes .h3 { margin-bottom: 6px; }
     @media (max-width: 960px) {
       .phs { gap: 20px; }
-      .uf { grid-template-columns: 1fr; align-content: center; gap: 32px; }
+      .uf { grid-template-columns: 1fr; align-content: center; gap: 40px; }
+      .uf figure { width: 62%; }
       .phs.cap .ph { width: min(218px, calc((100vw - 168px) / 3)); }
       .ph { width: min(218px, calc((100vw - 168px) / 3)); border-radius: 20px; }
       .fo-notes { width: 180px; margin-left: 0; gap: 20px; }
@@ -374,6 +378,9 @@
       .phs.cap .ph { width: calc((100vw - 50px) / 2); }
       .phs.cap figure { width: calc((100vw - 50px) / 2); }
       .phs.cap.tri { gap: 8px; }
+      .uf-row { grid-template-columns: 52px 1fr 12px 1fr 12px 1fr; font-size: 15px; }
+      .uf-row b { font-size: 21px; padding: 16px 2px; }
+      .uf-row.uf-top { font-size: 13px; }
       .phs.cap.tri .ph, .phs.cap.tri figure { width: calc((100vw - 52px) / 3); }
       .phs figcaption { font-size: 13px; margin-bottom: 10px; white-space: nowrap; }
       .phs > .ph:has(+ .num) { width: 170px; }
@@ -1378,11 +1385,11 @@
     <div class="h2">Combining steps led to a <span style="text-decoration:underline; text-underline-offset:4px;">7% lift</span> in gross new orders.</div>
   </div>
   <div class="uf">
-    <figure><img data-src="portfolio/assets/images/upper-funnel-plans.webp" alt="Adobe window with plans on the left and subscriptions on the right"><figcaption>Plan and subscription on one screen</figcaption></figure>
+    <figure><img data-src="portfolio/assets/images/upper-funnel-plan-step.webp" alt="Adobe window with plans on the left and subscriptions on the right"><figcaption>Plan and subscription on one screen</figcaption></figure>
     <div class="uf-data">
-      <div class="uf-row uf-top"><span></span><span>Reached payment</span><span>Finished</span></div>
-      <div class="uf-row"><span>Before</span><b>29.7%</b><b>20.6%</b></div>
-      <div class="uf-row on"><span>After</span><b>39.2%</b><b>21.7%</b></div>
+      <div class="uf-row uf-top"><span></span><span>Subscription</span><i></i><span>Payment</span><i></i><span>Confirmation</span></div>
+      <div class="uf-row"><span>Before</span><b>45.2%</b><i></i><b>29.7%</b><i></i><b>20.6%</b></div>
+      <div class="uf-row on"><span>After</span><i class="skip"></i><b>39.2%</b><i></i><b>21.7%</b></div>
       <p>7% is for trials and purchases together. Trials shown here.</p>
     </div>
   </div>
