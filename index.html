@@ -346,6 +346,25 @@
     .uf-row.uf-top { margin-bottom: 12px; font-size: 15px; text-align: center; }
     .uf-row.uf-top i { background: none; }
     .uf-data p { font-size: 14px; line-height: 1.5; color: var(--t2); margin: 14px 0 0; }
+    .tv { --w: min(560px, 34vw, calc((100vh - 320px) * 1.1)); flex: 1; min-height: 0; display: grid; grid-template-columns: var(--w) 96px minmax(0, 500px); align-content: center; justify-content: center; }
+    .tv-card { position: relative; aspect-ratio: 358 / 324; }
+    .slide .tv-card img { display: block; width: 100%; height: 100%; border-radius: 4.5% / 5% !important; }
+    .tv-card svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .tv-card .sel rect { fill: none; stroke: #0D99FF; stroke-width: 1.25; }
+    .tv-card .pad rect { fill: #FF24BD; fill-opacity: 0.22; }
+    .tv-card .ln path { fill: none; stroke: #0D99FF; stroke-width: 1.25; }
+    .tv-link { width: 100%; height: 0; min-height: 100%; }
+    .tv-link path { fill: none; stroke: #0D99FF; stroke-width: 1.6px; vector-effect: non-scaling-stroke; }
+    .tv-link path:last-child { stroke: #FF5FCF; }
+    .tv-panel { background: #1E1E1E; border: 1px solid #444; border-radius: 14px; display: grid; grid-template-rows: 16fr repeat(4, 21fr); overflow: hidden; }
+    .tv-top { display: flex; align-items: center; gap: 10px; padding: 0 20px; font-size: 15px; font-weight: 600; color: #fff; }
+    .tv-row { display: flex; align-items: center; gap: 16px; padding: 6px 20px; border-top: 1px solid #444; }
+    .tv-row > span { flex: 1; min-width: 0; }
+    .tv-row small { display: block; font-size: 13px; color: #B3B3B3; margin-bottom: 4px; }
+    .tv-row b { display: inline-block; font-size: 15px; line-height: 1.3; font-weight: 500; color: #fff; background: #383838; border: 1px solid #505050; border-radius: 6px; padding: 3px 9px; }
+    .tv-row code { font: 500 14px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: #D0D0D0; }
+    .tv-row i { width: 28px; height: 28px; border-radius: 6px; border: 1.5px solid rgba(255,255,255,0.6); flex-shrink: 0; }
+    .tv-row i.sp { background: linear-gradient(90deg, #FF5FCF 0 5px, transparent 5px calc(100% - 5px), #FF5FCF calc(100% - 5px)); }
     .phs { flex: 1; min-height: 0; display: flex; gap: 48px; align-items: center; justify-content: center; }
     .ph { position: relative; flex-shrink: 0; width: min(300px, calc((100vh - 290px) * 0.462)); aspect-ratio: 390 / 844; border-radius: 26px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,0.22); }
     .slide .ph img { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -359,6 +378,9 @@
     .phs .no { color: #FF7A6B; font-weight: 600; margin-right: 4px; }
     .fo-notes.num > div { display: flex; gap: 14px; }
     .fo-notes .tk-n { margin-top: 2px; }
+    .ff .fo-notes i { width: 22px; height: 22px; border-radius: 6px; margin-top: 3px; flex-shrink: 0; }
+    .ov { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+    .slide .ov img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 0 !important; }
     .fo.sp rect { stroke: none; fill: #7c4dff; }
     .fo.sp circle { fill: #7c4dff; stroke: none; }
     .ai-accent { background: linear-gradient(90deg, #7c9dff, #c08bff); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -366,6 +388,10 @@
     .fo-notes .h3 { margin-bottom: 6px; }
     @media (max-width: 960px) {
       .phs { gap: 20px; }
+      .tv { --w: min(420px, 100%, calc((100vh - 480px) * 1.1)); grid-template-columns: minmax(0, 500px); justify-items: center; align-content: safe center; gap: 24px; }
+      .tv-card { width: var(--w); }
+      .tv-link, .tv-card .ln { display: none; }
+      .tv-panel { width: 100%; grid-template-rows: 44px repeat(4, minmax(60px, auto)); }
       .uf { grid-template-columns: 1fr; align-content: center; gap: 40px; }
       .uf figure { width: 62%; }
       .phs.cap .ph { width: min(218px, calc((100vw - 168px) / 3)); }
@@ -378,6 +404,9 @@
       .phs.cap .ph { width: calc((100vw - 50px) / 2); }
       .phs.cap figure { width: calc((100vw - 50px) / 2); }
       .phs.cap.tri { gap: 8px; }
+      .tv { --w: min(270px, calc((100vh - 540px) * 1.1)); gap: 16px; } .tv-panel { grid-template-rows: 40px repeat(4, auto); min-height: max-content; }
+      .tv-row { padding: 8px 14px; gap: 12px; } .tv-top { padding: 0 14px; }
+      .tv-row b { font-size: 12px; padding: 1px 7px; } .tv-row small { font-size: 12px; margin-bottom: 2px; } .tv-row code { font-size: 13px; }
       .uf-row { grid-template-columns: 52px 1fr 12px 1fr 12px 1fr; font-size: 15px; }
       .uf-row b { font-size: 21px; padding: 16px 2px; }
       .uf-row.uf-top { font-size: 13px; }
@@ -1692,33 +1721,48 @@
   </div>
 </div>
 
-<!-- 9f · CS1 TOKENIZED COMPONENTS, mobile ── -->
+<!-- 9f · CS1 TOKENS, Figma style panel ── -->
 <div class="slide dsn col">
   <div class="dsn-head">
     <div class="label">Developer handoff, Adobe specs</div>
     <div class="h2">One order summary, ten variants, all built on tokens.</div>
   </div>
-  <div class="phs">
-    <div class="ph"><img data-src="portfolio/assets/images/spec-m-page.webp" alt="Mobile order confirmation from the Adobe specs, with the order summary highlighted"><svg class="fo sp" viewBox="0 0 390 844" aria-hidden="true"><path d="M0 0h390v844H0z M32 432h326a16 16 0 0 1 16 16v292a16 16 0 0 1-16 16H32a16 16 0 0 1-16-16V448a16 16 0 0 1 16-16z" fill="#000" fill-opacity=".5" fill-rule="evenodd"/><rect x="17" y="594" width="15" height="146" fill="#7c4dff" fill-opacity=".25"/><rect x="358" y="594" width="15" height="146" fill="#7c4dff" fill-opacity=".25"/><circle cx="188" cy="460" r="13" fill="#7c4dff"/><text x="188" y="464.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">1</text><circle cx="210" cy="550" r="13" fill="#7c4dff"/><text x="210" y="554.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">2</text><circle cx="252" cy="508" r="13" fill="#7c4dff"/><text x="252" y="512.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">3</text><circle cx="374" cy="667" r="13" fill="#7c4dff"/><text x="374" y="671.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">4</text></svg></div>
-    <div class="fo-notes num">
-      <div><span class="tk-n">1</span><div><div class="h3">Title</div><p class="body">Section header color</p></div></div>
-      <div><span class="tk-n">2</span><div><div class="h3">Trial message</div><p class="body">Positive color</p></div></div>
-      <div><span class="tk-n">3</span><div><div class="h3">Price</div><p class="body">Body text color</p></div></div>
-      <div><span class="tk-n">4</span><div><div class="h3">Padding</div><p class="body">16px on mobile</p></div></div>
+  <div class="tv">
+    <div class="tv-card"><img data-src="portfolio/assets/images/spec-token-card.webp" alt="Order summary card from the Adobe mobile spec"><svg viewBox="0 0 358 324" aria-hidden="true"><g class="pad"><rect x="0" y="162" width="16" height="146"/><rect x="342" y="162" width="16" height="146"/></g><g class="sel"><rect x="12" y="16" width="144" height="26"/><rect x="250" y="64" width="96" height="46"/><rect x="81" y="107" width="99" height="22"/></g><g class="ln"><path d="M156 29H358"/><path d="M346 76H358"/><path d="M180 118H200V138H358"/></g></svg></div>
+    <svg class="tv-link" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90C50 90 50 265 100 265"/><path d="M0 235C50 235 50 475 100 475"/><path d="M0 426C50 426 50 685 100 685"/><path d="M0 725C50 725 50 895 100 895"/></svg>
+    <div class="tv-panel">
+      <div class="tv-top"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0l3 3-3 3-3-3zM7 8l3 3-3 3-3-3zM3 4l3 3-3 3-3-3zM11 4l3 3-3 3-3-3z" fill="#B18CFF"/></svg>Order summary</div>
+      <div class="tv-row"><i style="background:#131313"></i><span><small>Title</small><b>Headings, Titles, Section Headers</b></span><code>#131313</code></div>
+      <div class="tv-row"><i style="background:#292929"></i><span><small>Price</small><b>Body text</b></span><code>#292929</code></div>
+      <div class="tv-row"><i style="background:#05834E"></i><span><small>Trial message</small><b>Positive</b></span><code>#05834E</code></div>
+      <div class="tv-row"><i class="sp"></i><span><small>Padding</small><b>Size-200</b></span><code>16</code></div>
     </div>
   </div>
 </div>
 
-<!-- CS1 DEV HANDOFF, mobile · pieces of the original Adobe specs ── -->
+<!-- CS1 DEV HANDOFF · fixed and flexible, from the original Adobe specs ── -->
 <div class="slide dsn col">
   <div class="dsn-head">
     <div class="label">Developer handoff, Adobe specs</div>
-    <div class="h2">Developers get the rules, not just the screens.</div>
+    <div class="h2">Developers know what’s fixed and what’s flexible.</div>
   </div>
-  <div class="phs cap">
-    <figure><figcaption>If the user is new</figcaption><div class="ph"><img data-src="portfolio/assets/images/spec-m-rule-new.webp" alt="Confirmation for a new user: create a password"></div></figure>
-    <figure><figcaption>If it’s a team</figcaption><div class="ph"><img data-src="portfolio/assets/images/spec-m-rule-team.webp" alt="Confirmation for a team: assign licenses"></div></figure>
+  <div class="phs cap ff">
+    <figure><figcaption>Existing use case</figcaption><div class="ph"><img data-src="portfolio/assets/images/spec-m-fixed.webp" alt="Confirmation page with the message, button and order summary marked as fixed"></div></figure>
+    <figure><figcaption>New use case</figcaption><div class="ph"><img data-src="portfolio/assets/images/spec-m-flexible.webp" alt="The same page with a new module: body, content area and buttons marked as flexible"></div></figure>
+    <div class="fo-notes num">
+      <div><i style="background:#C9C0FA"></i><div><div class="h3">Fixed</div><p class="body">Use it as designed. Don’t change the content.</p></div></div>
+      <div><i style="background:#F5B5D6"></i><div><div class="h3">Flexible</div><p class="body">Add your own text, images, motion, or buttons.</p></div></div>
+    </div>
   </div>
+</div>
+
+<!-- CS1 DEV HANDOFF · all four original spec boards from above ── -->
+<div class="slide dsn col">
+  <div class="dsn-head">
+    <div class="label">Developer handoff, Adobe specs</div>
+    <div class="h2">The full spec, from layout to accessibility.</div>
+  </div>
+  <div class="ov"><img data-src="portfolio/assets/images/spec-overview.webp" alt="Four Adobe spec boards seen from above: page level, order summary, action module, and accessibility"></div>
 </div>
 
 <!-- CS1 FIGMA FILE ──────────────────────────── -->
