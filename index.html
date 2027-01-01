@@ -315,6 +315,7 @@
     }
     .aimap-step .h3 { margin-bottom: 8px; }
     .aimap-step .body { text-wrap: balance; }
+    .aimap-step strong { font-weight: 500; color: var(--t1); }
     .slide.active .aimap-step::before {
       transform: none; transition: transform 450ms cubic-bezier(0.22,1,0.36,1);
       transition-delay: calc(250ms + var(--i) * 180ms);
@@ -923,7 +924,7 @@
 <div class="slide col" style="justify-content:center;">
   <div class="w mx">
     <div class="label">AI</div>
-    <div class="h1" style="margin-bottom:44px;">We ship with AI at every step.</div>
+    <div class="h1" style="margin-bottom:56px;">We ship with AI at every step.</div>
     <ol class="aimap">
       <li class="aimap-step" style="--i:0;">
         <div class="ptl-dot">01</div>
@@ -943,24 +944,14 @@
       <li class="aimap-step" style="--i:3;">
         <div class="ptl-dot">04</div>
         <div class="h3">Build</div>
-        <p class="body">Write code, fix bugs, and push to production</p>
+        <p class="body"><strong>Designers push code to production</strong> and fix bugs themselves</p>
       </li>
       <li class="aimap-step" style="--i:4;">
         <div class="ptl-dot">05</div>
-        <div class="h3">Review</div>
-        <p class="body">Audit designs and run QA</p>
+        <div class="h3">Test</div>
+        <p class="body">Run QA, then set up A/B tests with <strong>an AI tool we designed</strong></p>
       </li>
     </ol>
-    <div class="g2" style="margin-top:44px;">
-      <div class="card col" style="gap:8px;">
-        <div class="h3">Designers push code to production</div>
-        <p class="body">They clone the repo, build and fix bugs with AI, and depend less on engineering cycles.</p>
-      </div>
-      <div class="card col" style="gap:8px;">
-        <div class="h3">We design AI products, too</div>
-        <p class="body">Our internal AI tool is designed to take A/B test setup from weeks to minutes. See case study 04.</p>
-      </div>
-    </div>
   </div>
 </div>
 
