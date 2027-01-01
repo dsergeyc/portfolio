@@ -321,12 +321,10 @@
       .ds-pic { grid-row: 1 / 4; margin: 0; align-self: center; }
       .ds-pic text { display: none; }
     }
-    .kpis { list-style: none; margin-top: 12px; }
-    .kpis li { font-size: clamp(34px, 5vw, 76px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.1; padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.18); }
-    .kpis-more { display: grid; grid-template-columns: auto 1fr 1fr; gap: 12px 40px; align-items: baseline; margin-top: 32px; }
-    .kpis-more .h3 { font-weight: 500; color: rgba(245,245,247,0.8); }
-    @media (max-width: 768px) { .kpis-more { grid-template-columns: 1fr; } }
-    @media (max-width: 600px) { .kpis li { font-size: 31px; } }
+    .kpis { list-style: none; margin-top: 20px; display: grid; gap: 18px; }
+    .kpis li { font-size: clamp(30px, 3.4vw, 52px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.15; }
+    .kpis-more { margin-top: 44px; }
+    @media (max-width: 600px) { .kpis { gap: 14px; } .kpis li { font-size: 28px; } .kpis-more { margin-top: 32px; } }
     .slide.dsn { padding: 64px 64px 56px; gap: 28px; }
     .dsn-head { flex-shrink: 0; }
     .dsn-head .h2 { margin-bottom: 10px; }
@@ -821,8 +819,8 @@
 </nav>
 <div class="dots" id="dots"></div>
 <div class="arrows">
-  <button class="arr" id="prevArr" onclick="prev()" aria-label="Previous slide">&#8249;</button>
-  <button class="arr" id="nextArr" onclick="next()" aria-label="Next slide">&#8250;</button>
+  <button class="arr" id="prevArr" onclick="prev()" aria-label="Previous slide"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="M10.25 3.5 5.75 8 10.25 12.5"/></svg></button>
+  <button class="arr" id="nextArr" onclick="next()" aria-label="Next slide"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="M5.75 3.5 10.25 8 5.75 12.5"/></svg></button>
 </div>
 <div class="progress-mobile"><div class="progress-fill" id="progressFill"></div></div>
 <div class="slide-counter" id="slideCounter"></div>
@@ -1517,11 +1515,7 @@
       <li>Incremental ARR</li>
       <li>Click-through rate</li>
     </ul>
-    <div class="kpis-more">
-      <div class="body">Secondary</div>
-      <div class="h3">Adoption of shared components across teams</div>
-      <div class="h3">Faster time-to-market for monetization experiments</div>
-    </div>
+    <p class="body kpis-more">Secondary: shared component adoption and faster time to market.</p>
   </div>
 </div>
 
