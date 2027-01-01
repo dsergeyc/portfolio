@@ -336,7 +336,6 @@
     .phs { flex: 1; min-height: 0; display: flex; gap: 48px; align-items: center; justify-content: center; }
     .ph { position: relative; flex-shrink: 0; width: min(300px, calc((100vh - 290px) * 0.462)); aspect-ratio: 390 / 844; border-radius: 26px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,0.22); }
     .slide .ph img { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .ph .dk { clip-path: polygon(68% 0, 100% 0, 100% 100%, 32% 100%); }
     .fo { position: absolute; inset: 0; width: 100%; height: 100%; }
     .fo rect { fill: none; stroke: #3B63FB; stroke-width: 1.75; stroke-dasharray: 5 4; }
     .fo circle { fill: #2B4BD6; stroke: #fff; stroke-width: 1.5; }
@@ -351,7 +350,6 @@
     @media (max-width: 600px) {
       .phs { flex-wrap: wrap; align-content: center; gap: 24px 14px; }
       .ph { width: calc((100vw - 50px) / 2); border-radius: 16px; }
-      .phs > .ph:first-child:nth-last-child(3):not(:has(~ .fo-notes)) { display: none; }
       .fo-notes { width: 100%; gap: 14px; }
       .fo-notes .h3 { margin-bottom: 2px; }
     }
@@ -1819,12 +1817,11 @@
   <div class="dsn-head">
     <div class="label">Design System, 2026 rebuild</div>
     <div class="h2">Switch one token mode, and the theme follows.</div>
-    <p class="body">No screen is redrawn. Color roles point to new values.</p>
+    <p class="body">Same screen, same components. Only the color values change.</p>
   </div>
   <div class="phs">
-    <div class="ph"><img data-src="portfolio/assets/images/ds-m-email-light.webp" alt="Mobile email step, light on the left and dark on the right"><img data-src="portfolio/assets/images/ds-m-email-dark.webp" alt="" class="dk"></div>
-    <div class="ph"><img data-src="portfolio/assets/images/ds-m-payment-light.webp" alt="Mobile payment step, light on the left and dark on the right"><img data-src="portfolio/assets/images/ds-m-payment-dark.webp" alt="" class="dk"></div>
-    <div class="ph"><img data-src="portfolio/assets/images/ds-m-done-light.webp" alt="Mobile order confirmation, light on the left and dark on the right"><img data-src="portfolio/assets/images/ds-m-done-dark.webp" alt="" class="dk"></div>
+    <div class="ph"><img data-src="portfolio/assets/images/ds-m-done-light.webp" alt="Mobile order confirmation in light mode"></div>
+    <div class="ph"><img data-src="portfolio/assets/images/ds-m-done-dark.webp" alt="The same screen in dark mode"></div>
   </div>
 </div>
 
