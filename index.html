@@ -335,6 +335,7 @@
     .dsn-row figcaption { font-size: 15px; font-weight: 500; color: var(--t2); margin-bottom: 12px; }
     .slide .dsn-row img { display: block; width: 100%; height: auto; border-radius: 12px !important; }
     .uf { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1.7fr; gap: 72px; align-items: center; }
+    .slide.ufs { justify-content: center; gap: min(56px, 6vh); } .ufs .uf { flex: none; } .uf-row.uf-top span:first-child { text-align: left; }
     .uf figure { margin: 0; }
     .slide .uf img { display: block; width: 100%; height: auto; border-radius: 10px !important; }
     .uf figcaption { font-size: 15px; color: var(--t2); margin-top: 14px; }
@@ -1541,7 +1542,7 @@
 </div>
 
 <!-- 8b1 · CS2 DATA, trials only ── -->
-<div class="slide dsn col">
+<div class="slide dsn col ufs">
   <div class="dsn-head">
     <div class="label">Test before checkout</div>
     <div class="h2">Combining steps led to a <span style="text-decoration:underline; text-underline-offset:4px;">7% lift</span> in gross new orders.</div>
@@ -1549,10 +1550,10 @@
   <div class="uf">
     <figure><img data-src="portfolio/assets/images/upper-funnel-plan-step.webp" alt="Adobe window with plans on the left and subscriptions on the right"><figcaption>Plan and subscription on one screen</figcaption></figure>
     <div class="uf-data">
-      <div class="uf-row uf-top"><span></span><span>Subscription</span><i></i><span>Payment</span><i></i><span>Confirmation</span></div>
+      <div class="uf-row uf-top"><span>Trials</span><span>Subscription</span><i></i><span>Payment</span><i></i><span>Confirmation</span></div>
       <div class="uf-row"><span>Before</span><b>45.2%</b><i></i><b>29.7%</b><i></i><b>20.6%</b></div>
       <div class="uf-row on"><span>After</span><i class="skip"></i><b>39.2%</b><i></i><b>21.7%</b></div>
-      <p>7% is for trials and purchases together. Trials shown here.</p>
+      <p>Trials up 5%, purchases up 12%. Together, 7%.</p>
     </div>
   </div>
 </div>
