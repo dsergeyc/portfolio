@@ -420,7 +420,7 @@
     .tm-sw button { position: relative; min-height: 44px; padding: 0; border: 0; border-radius: 999px; background: none; color: #D0D0D0; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer; transition: color 0.4s; }
     .tm-sw button[aria-pressed="true"] { color: #111; }
     .tm-sw button:focus-visible { outline: 2px solid #8EA8FF; outline-offset: 3px; }
-    .tm-list > div { display: flex; align-items: center; gap: 18px; padding: min(20px, 2.2vh) 0; border-top: 1px solid rgba(255,255,255,0.18); }
+    .tm-list > div { display: flex; align-items: center; gap: 18px; padding: min(18px, 1.9vh) 0; border-top: 1px solid rgba(255,255,255,0.18); }
     .tm-list i { width: 34px; height: 34px; flex-shrink: 0; border-radius: 9px; border: 1.5px solid rgba(255,255,255,0.45); background: var(--l); transition: background 0.9s; }
     .tm.dark .tm-list i { background: var(--d); }
     .tm-list span { flex: 1; font-size: 20px; font-weight: 500; color: var(--t1); }
@@ -430,7 +430,7 @@
     .tm.dark .tm-list code b:last-child { opacity: 1; }
     @media (max-width: 600px) {
       .tm { flex-direction: column; gap: 18px; }
-      .slide .tm .ph { width: min(190px, calc((100vh - 540px) * 0.462)); border-radius: 18px; }
+      .slide .tm .ph { width: min(190px, calc((100vh - 575px) * 0.462)); border-radius: 18px; }
       .tm-side { width: 100%; } .tm-sw { margin: 0 auto 14px; }
       .tm-list > div { padding: 7px 0; gap: 12px; } .tm-list i { width: 24px; height: 24px; border-radius: 7px; } .tm-list span { font-size: 15px; } .tm-list code { font-size: 14px; }
     }
@@ -2006,13 +2006,14 @@
     <p class="body">Same screen, same components. Only the color values change.</p>
   </div>
   <div class="tm">
-    <div class="ph"><img data-src="portfolio/assets/images/ds-m-done-light.webp" alt="Mobile order confirmation in light mode"><img class="dk" data-src="portfolio/assets/images/ds-m-done-dark.webp" alt="The same screen in dark mode"></div>
+    <div class="ph"><img data-src="portfolio/assets/images/ds-m-done-light.webp" alt="Mobile order confirmation in light mode"><img class="dk" data-src="portfolio/assets/images/ds-m-done-dark-accent.webp" alt="The same screen in dark mode"></div>
     <div class="tm-side">
       <div class="tm-sw" role="group" aria-label="Color mode"><button type="button" aria-pressed="true">Light</button><button type="button" aria-pressed="false">Dark</button></div>
       <div class="tm-list">
         <div><i style="--l:#F5F5F5;--d:#111111"></i><span>surface/page</span><code><b>#F5F5F5</b><b>#111111</b></code></div>
         <div><i style="--l:#FFFFFF;--d:#1B1B1B"></i><span>surface/card</span><code><b>#FFFFFF</b><b>#1B1B1B</b></code></div>
         <div><i style="--l:#111111;--d:#FAFAFA"></i><span>text/primary</span><code><b>#111111</b><b>#FAFAFA</b></code></div>
+        <div><i style="--l:#3B63FB;--d:#4069FD"></i><span>action/accent</span><code><b>#3B63FB</b><b>#4069FD</b></code></div>
         <div><i style="--l:#05834E;--d:#3CC487"></i><span>text/positive</span><code><b>#05834E</b><b>#3CC487</b></code></div>
       </div>
     </div>
@@ -2824,7 +2825,7 @@
   }
 </script>
 <script>
-  // Theme slide: opens in light, switches to dark once by itself, then the buttons take over
+  // Theme slide: opens in light, then moves between dark and light until a button is clicked
   (() => {
     const tm = document.querySelector('.tm');
     if (!tm) return;
@@ -2832,11 +2833,13 @@
     let timer, on = false;
     const set = dark => { tm.classList.toggle('dark', dark); btns.forEach((b, i) => b.setAttribute('aria-pressed', String((i === 1) === dark))); };
     btns.forEach((b, i) => b.addEventListener('click', () => { clearTimeout(timer); set(i === 1); }));
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const step = dark => { set(dark); if (!calm.matches) timer = setTimeout(() => step(!dark), 4000); };
     const check = () => {
       const active = slide.classList.contains('active');
       if (active === on) return;
       on = active; clearTimeout(timer);
-      if (active) { set(false); timer = setTimeout(() => set(true), 1600); }
+      if (active) { set(false); timer = setTimeout(() => step(true), 1600); }
     };
     new MutationObserver(check).observe(slide, { attributes: true, attributeFilter: ['class'] });
     check();
