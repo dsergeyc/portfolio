@@ -1011,13 +1011,13 @@
     .cg-bg { position: absolute; left: 0; right: 0; top: 14.4%; bottom: 5.3%; overflow: hidden; background: #F8F8F8; }
     .cg-bg i { position: absolute; left: calc(var(--x) - var(--w) / 2); top: calc(var(--y) - var(--h) / 2); width: var(--w); height: var(--h); transform: translate3d(0,0,0);
       background: radial-gradient(closest-side, var(--c), color-mix(in srgb, var(--c) 78%, transparent) 28%, color-mix(in srgb, var(--c) 42%, transparent) 54%, color-mix(in srgb, var(--c) 13%, transparent) 79%, transparent); }
-    .cg-bg i:nth-child(1) { --x: 72%; --y: 84%; --w: 170%; --h: 130%; --c: var(--g1); --dx: -5%; --dy: 3%; --t: 15s; }
-    .cg-bg i:nth-child(2) { --x: 104%; --y: 80%; --w: 90%; --h: 96%; --c: var(--g2); --dx: -7%; --dy: -6%; --t: 13s; }
-    .cg-bg i:nth-child(3) { --x: 8%; --y: 110%; --w: 134%; --h: 104%; --c: var(--g3); --dx: 9%; --dy: -6%; --t: 11s; }
-    .cg-bg i:nth-child(4) { --x: 80%; --y: 112%; --w: 124%; --h: 100%; --c: var(--g4); --dx: -10%; --dy: -5%; --t: 12s; }
+    .cg-bg i:nth-child(1) { --x: 72%; --y: 84%; --w: 170%; --h: 130%; --c: var(--g1); --dx: -8%; --dy: 4%; --t: 9s; }
+    .cg-bg i:nth-child(2) { --x: 104%; --y: 80%; --w: 90%; --h: 96%; --c: var(--g2); --dx: -26%; --dy: -12%; --t: 7s; }
+    .cg-bg i:nth-child(3) { --x: 8%; --y: 110%; --w: 134%; --h: 104%; --c: var(--g3); --dx: 24%; --dy: -11%; --t: 5.5s; }
+    .cg-bg i:nth-child(4) { --x: 80%; --y: 112%; --w: 124%; --h: 100%; --c: var(--g4); --dx: -28%; --dy: -10%; --t: 6.5s; }
     .slide.active .cg-bg i { animation: cgMove var(--t) ease-in-out infinite alternate; }
-    @keyframes cgMove { to { transform: translate3d(var(--dx), var(--dy), 0) scale(1.08); } }
-    .g-ps { --g1: #E9FBFF; --g2: #CBDAFF; --g3: #86C8EE; --g4: #74BDFF; }
+    @keyframes cgMove { from { transform: translate3d(calc(var(--dx) * -0.3), calc(var(--dy) * -0.5), 0) scale(0.94); } to { transform: translate3d(var(--dx), var(--dy), 0) scale(1.14); } }
+    .g-ps { --g1: #E9FBFF; --g2: #BFCBFF; --g3: #74C4F0; --g4: #5FB0FF; }
     .g-ac { --g1: #FFF1EC; --g2: #FFCFC4; --g3: #FF9C8E; --g4: #FF7D70; }
     .g-cc { --g1: #FFF3DC; --g2: #FFC58F; --g3: #A9A0FF; --g4: #FF8FB4; }
     .cg3 { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; align-content: center; }
