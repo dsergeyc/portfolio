@@ -406,6 +406,33 @@
     .cvr.flat::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, #000 6%, transparent 17%, transparent 72%, rgba(0,0,0,0.9) 96%); }
     .cvr.dev .m { width: min(60vw, 105vh); right: -3vw; top: 50%; transform: translateY(-50%); }
     .cvr.dev .p { width: min(17.5vw, 31vh); right: 5.5vw; top: 50%; transform: translateY(-38%); filter: drop-shadow(0 20px 40px rgba(0,0,0,0.6)); }
+    /* Theme slide: one phone, a Light / Dark switch, and the token values behind it */
+    .tm { flex: none; display: flex; align-items: center; justify-content: center; gap: min(110px, 7vw); }
+    .slide .tm .ph { width: min(330px, calc((100vh - 330px) * 0.462)); }
+    .tm .dk { clip-path: inset(0 0 0 100%); transition: clip-path 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
+    .tm.dark .dk { clip-path: inset(0); }
+    .tm-side { width: min(520px, 46vw); }
+    .tm-sw { position: relative; display: grid; grid-template-columns: 1fr 1fr; width: 220px; padding: 4px; margin-bottom: 28px; border-radius: 999px; background: #2A2A2A; }
+    .tm-sw::before { content: ''; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: #fff; transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1); }
+    .tm.dark .tm-sw::before { transform: translateX(100%); }
+    .tm-sw button { position: relative; min-height: 44px; padding: 0; border: 0; border-radius: 999px; background: none; color: #D0D0D0; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer; transition: color 0.4s; }
+    .tm-sw button[aria-pressed="true"] { color: #111; }
+    .tm-sw button:focus-visible { outline: 2px solid #8EA8FF; outline-offset: 3px; }
+    .tm-list > div { display: flex; align-items: center; gap: 18px; padding: min(20px, 2.2vh) 0; border-top: 1px solid rgba(255,255,255,0.18); }
+    .tm-list i { width: 34px; height: 34px; flex-shrink: 0; border-radius: 9px; border: 1.5px solid rgba(255,255,255,0.45); background: var(--l); transition: background 0.9s; }
+    .tm.dark .tm-list i { background: var(--d); }
+    .tm-list span { flex: 1; font-size: 20px; font-weight: 500; color: var(--t1); }
+    .tm-list code { display: grid; font: 500 17px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; color: #D0D0D0; }
+    .tm-list code b { grid-area: 1 / 1; font-weight: 500; transition: opacity 0.5s; }
+    .tm-list code b:last-child, .tm.dark .tm-list code b:first-child { opacity: 0; }
+    .tm.dark .tm-list code b:last-child { opacity: 1; }
+    @media (max-width: 600px) {
+      .tm { flex-direction: column; gap: 18px; }
+      .slide .tm .ph { width: min(190px, calc((100vh - 540px) * 0.462)); border-radius: 18px; }
+      .tm-side { width: 100%; } .tm-sw { margin: 0 auto 14px; }
+      .tm-list > div { padding: 7px 0; gap: 12px; } .tm-list i { width: 24px; height: 24px; border-radius: 7px; } .tm-list span { font-size: 15px; } .tm-list code { font-size: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .tm *, .tm *::before { transition: none !important; } }
     .phs figcaption { font-size: 17px; font-weight: 500; color: var(--t1); margin-bottom: 14px; text-align: center; }
     .phs.cap .ph { width: min(300px, calc((100vh - 300px) * 0.462)); }
     .phs .ok { color: #4CC38A; font-weight: 600; margin-right: 4px; }
@@ -1958,15 +1985,23 @@
 </div>
 
 <!-- NEW 2 · THEME, mobile ── -->
-<div class="slide dsn col">
+<div class="slide dsn col ufs tm-slide">
   <div class="dsn-head">
     <div class="label">Design System, 2026 rebuild</div>
     <div class="h2">Switch one token mode, and the theme follows.</div>
     <p class="body">Same screen, same components. Only the color values change.</p>
   </div>
-  <div class="phs">
-    <div class="ph"><img data-src="portfolio/assets/images/ds-m-done-light.webp" alt="Mobile order confirmation in light mode"></div>
-    <div class="ph"><img data-src="portfolio/assets/images/ds-m-done-dark.webp" alt="The same screen in dark mode"></div>
+  <div class="tm">
+    <div class="ph"><img data-src="portfolio/assets/images/ds-m-done-light.webp" alt="Mobile order confirmation in light mode"><img class="dk" data-src="portfolio/assets/images/ds-m-done-dark.webp" alt="The same screen in dark mode"></div>
+    <div class="tm-side">
+      <div class="tm-sw" role="group" aria-label="Color mode"><button type="button" aria-pressed="true">Light</button><button type="button" aria-pressed="false">Dark</button></div>
+      <div class="tm-list">
+        <div><i style="--l:#F5F5F5;--d:#111111"></i><span>surface/page</span><code><b>#F5F5F5</b><b>#111111</b></code></div>
+        <div><i style="--l:#FFFFFF;--d:#1B1B1B"></i><span>surface/card</span><code><b>#FFFFFF</b><b>#1B1B1B</b></code></div>
+        <div><i style="--l:#111111;--d:#FAFAFA"></i><span>text/primary</span><code><b>#111111</b><b>#FAFAFA</b></code></div>
+        <div><i style="--l:#05834E;--d:#3CC487"></i><span>text/positive</span><code><b>#05834E</b><b>#3CC487</b></code></div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -2773,6 +2808,25 @@
     slides.forEach((s, i) => { if (s.querySelector('.label')?.innerText.trim().toUpperCase() === `CASE STUDY 0${n}`) idx = i; });
     if (idx >= 0) goTo(idx);
   }
+</script>
+<script>
+  // Theme slide: opens in light, switches to dark once by itself, then the buttons take over
+  (() => {
+    const tm = document.querySelector('.tm');
+    if (!tm) return;
+    const slide = tm.closest('.slide'), btns = [...tm.querySelectorAll('.tm-sw button')];
+    let timer, on = false;
+    const set = dark => { tm.classList.toggle('dark', dark); btns.forEach((b, i) => b.setAttribute('aria-pressed', String((i === 1) === dark))); };
+    btns.forEach((b, i) => b.addEventListener('click', () => { clearTimeout(timer); set(i === 1); }));
+    const check = () => {
+      const active = slide.classList.contains('active');
+      if (active === on) return;
+      on = active; clearTimeout(timer);
+      if (active) { set(false); timer = setTimeout(() => set(true), 1600); }
+    };
+    new MutationObserver(check).observe(slide, { attributes: true, attributeFilter: ['class'] });
+    check();
+  })();
 </script>
 </body>
 </html>
