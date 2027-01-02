@@ -356,6 +356,9 @@
     .tv-link { width: 100%; height: 0; min-height: 100%; }
     .tv-link path { fill: none; stroke: #0D99FF; stroke-width: 1.6px; vector-effect: non-scaling-stroke; }
     .tv-link path:last-child { stroke: #FF5FCF; }
+    .lead .body { text-wrap: pretty; }
+    @media (max-height: 760px) and (min-width: 961px) { .lead .card { padding-top: 22px; padding-bottom: 22px; } }
+    @media (max-width: 600px) { .lead.g2 { gap: 10px; } .lead .card.col { padding: 14px 16px; gap: 5px !important; } .lead .body { font-size: 14px; line-height: 1.45; } }
     .tv-panel { background: #1E1E1E; border: 1px solid #444; border-radius: 14px; display: grid; grid-template-rows: 12fr repeat(4, 22fr); overflow: hidden; }
     .tv-top { display: flex; align-items: center; gap: 10px; padding: 0 20px; font-size: 15px; font-weight: 600; color: #fff; }
     .tv-row { display: flex; align-items: center; gap: 16px; padding: 6px 20px; border-top: 1px solid #444; }
@@ -1074,27 +1077,27 @@
 <div class="slide col" style="justify-content:center;">
   <div class="w mx">
     <div class="label">How I Lead</div>
-    <div class="h1" style="margin-bottom:32px;">I create clarity in ambiguous environments.</div>
-    <div class="g2">
+    <div class="h1" style="margin-bottom:32px;">I set direction, grow designers, and build systems that scale.</div>
+    <div class="g2 lead">
       <div class="card col" style="gap:10px;">
-        <div style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--t3);">Clarity</div>
-        <div class="h3">Define scope before solutions</div>
-        <p class="body">Set boundaries on what's in and out before anyone opens a design tool. Ambiguity at the start compounds into misalignment at the end.</p>
+        <div style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--t3);">Strategy</div>
+        <div class="h3">Set the direction with partners</div>
+        <p class="body">I pick the few problems that matter most to customers and revenue, and say no to the rest.</p>
       </div>
       <div class="card col" style="gap:10px;">
-        <div style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--t3);">Ownership</div>
-        <div class="h3">Make ownership explicit</div>
-        <p class="body">Teams move fast when they know who decides what. I establish decision rights early so no one waits for permission or revisits settled calls.</p>
+        <div style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--t3);">People</div>
+        <div class="h3">Grow designers into leaders</div>
+        <p class="body">I coached a junior designer into leading a program on their own.</p>
       </div>
       <div class="card col" style="gap:10px;">
-        <div style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--t3);">Quality</div>
-        <div class="h3">Scalable over quick wins</div>
-        <p class="body">Push for decisions that hold up. Shortcuts become debt; good architecture becomes velocity.</p>
+        <div style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--t3);">Partnership</div>
+        <div class="h3">Turn teams into partners</div>
+        <p class="body">I agree early on who decides what, so work keeps moving.</p>
       </div>
       <div class="card col" style="gap:10px;">
         <div style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--t3);">Systems</div>
-        <div class="h3">Foundation over features</div>
-        <p class="body">Coach designers to think in platforms and patterns — not individual screens.</p>
+        <div class="h3">Build once, use everywhere</div>
+        <p class="body">One paywall platform, adopted by 12+ Adobe products.</p>
       </div>
     </div>
   </div>
