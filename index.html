@@ -351,6 +351,7 @@
     .uf-sum { display: flex; align-items: baseline; gap: 10px; padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.18); font-size: 17px; color: var(--t2); }
     .uf-sum span:first-child { flex: 1; font-size: 22px; font-weight: 600; color: var(--t1); }
     .uf-sum strong { font-size: 34px; line-height: 1; font-weight: 600; letter-spacing: -0.02em; color: #4CC38A; }
+    .uf-lead { font-size: clamp(16px, 1.4vw, 22px); line-height: 1.45; color: var(--t2); margin: 0; }
     .uf-note { font-size: 14px; line-height: 1.5; color: var(--t2); margin: 0; }
     .uf-data p { font-size: 14px; line-height: 1.5; color: var(--t2); margin: 14px 0 0; }
     .tv { --w: min(420px, max(27vw, 300px), calc((100vh - 440px) * 1.07)); flex: 1; min-height: 0; display: grid; grid-template-columns: var(--w) 72px minmax(0, 600px); align-content: center; justify-content: center; }
@@ -1549,7 +1550,7 @@
 </div>
 
 <!-- 8b1 · CS2 DATA, trials only ── -->
-<div class="slide dsn col ufs">
+<div class="slide hidden-slide dsn col ufs">
   <div class="dsn-head">
     <div class="label">Test before checkout</div>
     <div class="h2">Combining steps led to a <span style="text-decoration:underline; text-underline-offset:4px;">7% lift</span> in gross new orders.</div>
@@ -1569,8 +1570,9 @@
 <!-- 8b1-2 · CS2 DATA, trials and purchases, no image (option to compare with 8b1) ── -->
 <div class="slide dsn col ufs">
   <div class="dsn-head">
-    <div class="label">Test before checkout</div>
-    <div class="h2">Combining steps led to a <span style="text-decoration:underline; text-underline-offset:4px;">7% lift</span> in gross new orders.</div>
+    <div class="label">A separate test, before checkout</div>
+    <div class="h2">Choosing a plan in one step led to a <span style="text-decoration:underline; text-underline-offset:4px;">7% lift</span> in gross new orders.</div>
+    <p class="uf-lead">This test was about the plan picker, not the checkout redesign.</p>
   </div>
   <div class="uf uf2">
     <div class="uf-data">
