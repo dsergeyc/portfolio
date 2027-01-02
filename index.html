@@ -347,6 +347,11 @@
     .uf-row.on b { color: #4CC38A; border-color: rgba(76,195,138,0.55); }
     .uf-row.uf-top { margin-bottom: 12px; font-size: 15px; text-align: center; }
     .uf-row.uf-top i { background: none; }
+    .uf.uf2 { grid-template-columns: 1fr 1fr; gap: 64px; }
+    .uf-sum { display: flex; align-items: baseline; gap: 10px; padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.18); font-size: 17px; color: var(--t2); }
+    .uf-sum span:first-child { flex: 1; font-size: 22px; font-weight: 600; color: var(--t1); }
+    .uf-sum strong { font-size: 34px; line-height: 1; font-weight: 600; letter-spacing: -0.02em; color: #4CC38A; }
+    .uf-note { font-size: 14px; line-height: 1.5; color: var(--t2); margin: 0; }
     .uf-data p { font-size: 14px; line-height: 1.5; color: var(--t2); margin: 14px 0 0; }
     .tv { --w: min(420px, max(27vw, 300px), calc((100vh - 440px) * 1.07)); flex: 1; min-height: 0; display: grid; grid-template-columns: var(--w) 72px minmax(0, 600px); align-content: center; justify-content: center; }
     .tv-card { position: relative; aspect-ratio: 358 / 324; }
@@ -469,6 +474,7 @@
       .tv-all { width: 100%; max-width: 620px; gap: 24px; margin-top: 4px; } .tv-all figcaption { display: none; } .tv-all > div > div { gap: 8px; }
       .uf { grid-template-columns: 1fr; align-content: center; gap: 40px; }
       .uf figure { width: 62%; }
+      .uf.uf2 { grid-template-columns: 1fr; gap: 40px; }
       .phs.cap .ph { width: min(218px, calc((100vw - 168px) / 3)); }
       .ph { width: min(218px, calc((100vw - 168px) / 3)); border-radius: 20px; }
       .fo-notes { width: 180px; margin-left: 0; gap: 20px; }
@@ -495,6 +501,7 @@
       .uf-row { grid-template-columns: 52px 1fr 12px 1fr 12px 1fr; font-size: 15px; }
       .uf-row b { font-size: 21px; padding: 16px 2px; }
       .uf-row.uf-top { font-size: 13px; }
+      .uf-sum { padding-bottom: 12px; margin-bottom: 14px; font-size: 15px; } .uf-sum strong { font-size: 26px; } .uf2 .uf-row b { padding: 13px 2px; } .uf2 .uf-row { margin-bottom: 10px; }
       .phs.cap.tri .ph, .phs.cap.tri figure { width: calc((100vw - 52px) / 3); }
       .phs figcaption { font-size: 13px; margin-bottom: 10px; white-space: nowrap; }
       .phs > .ph:has(+ .num) { width: 170px; }
@@ -1558,6 +1565,29 @@
   </div>
 </div>
 
+
+<!-- 8b1-2 · CS2 DATA, trials and purchases, no image (option to compare with 8b1) ── -->
+<div class="slide dsn col ufs">
+  <div class="dsn-head">
+    <div class="label">Test before checkout</div>
+    <div class="h2">Combining steps led to a <span style="text-decoration:underline; text-underline-offset:4px;">7% lift</span> in gross new orders.</div>
+  </div>
+  <div class="uf uf2">
+    <div class="uf-data">
+      <div class="uf-sum"><span>Trials</span><strong>+5%</strong><span>more orders</span></div>
+      <div class="uf-row uf-top"><span></span><span>Subscription</span><i></i><span>Payment</span><i></i><span>Confirmation</span></div>
+      <div class="uf-row"><span>Before</span><b>45.2%</b><i></i><b>29.7%</b><i></i><b>20.6%</b></div>
+      <div class="uf-row on"><span>After</span><i class="skip"></i><b>39.2%</b><i></i><b>21.7%</b></div>
+    </div>
+    <div class="uf-data">
+      <div class="uf-sum"><span>Purchases</span><strong>+12%</strong><span>more orders</span></div>
+      <div class="uf-row uf-top"><span></span><span>Subscription</span><i></i><span>Payment</span><i></i><span>Confirmation</span></div>
+      <div class="uf-row"><span>Before</span><b>35.3%</b><i></i><b>34%</b><i></i><b>12%</b></div>
+      <div class="uf-row on"><span>After</span><i class="skip"></i><b>37.3%</b><i></i><b>13.5%</b></div>
+    </div>
+  </div>
+  <p class="uf-note">Share of visitors who reach each step. Trials and purchases together: 7% more orders.</p>
+</div>
 
 <!-- 7 · CS1 HYPOTHESIS ──────────────────────── -->
 <div class="slide col" style="justify-content:center; align-items:center; text-align:center;">
