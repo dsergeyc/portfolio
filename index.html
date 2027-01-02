@@ -1059,9 +1059,17 @@
     .pt-scr button.h { position: absolute; z-index: 2; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); padding: 0; border: 0; border-radius: calc(var(--r, 24) * var(--u)); background: transparent; cursor: pointer; transition: background 0.2s; }
     .pt-scr button.h:hover { background: rgba(17,17,17,0.06); } .pt-scr button.h:active { background: rgba(17,17,17,0.16); }
     .pt-scr button.h:focus-visible { outline: 3px solid #111; outline-offset: 2px; }
-    .pt-scr button.next::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 0 rgba(59,99,251,0.55); animation: ptPulse 1.8s ease-out infinite; pointer-events: none; }
-    @keyframes ptPulse { 70%, 100% { box-shadow: 0 0 0 calc(13 * var(--u)) rgba(59,99,251,0); } }
-    .pt-scr.show button.h { background: rgba(59,99,251,0.22); }
+    /* Where to click: a presenter's note outside the device, so it never reads as part of the real checkout */
+    .pt-ph { position: relative; }
+    .pt-hint { position: absolute; z-index: 3; top: var(--hy, 50%); left: 100%; margin: 0 0 0 26px; padding: 10px 0; width: max-content; max-width: 250px; display: flex; align-items: center; gap: 14px; transform: translateY(-50%); border: 0; background: none; color: #fff; font: inherit; font-size: 20px; line-height: 1.3; font-weight: 500; text-align: left; cursor: pointer; transition: opacity 0.25s; }
+    .pt-hint svg { flex: none; width: 44px; height: 16px; animation: ptNudge 1.4s ease-in-out infinite alternate; }
+    .pt-hint.left { left: auto; right: 100%; margin: 0 26px 0 0; flex-direction: row-reverse; text-align: right; } .pt-hint.left svg { rotate: 180deg; }
+    .pt-hint.down svg { rotate: -90deg; width: 32px; }
+    .pt.wait .pt-hint, .pt.typing .pt-hint, .pt[data-at="done"] .pt-hint { opacity: 0; visibility: hidden; }
+    .pt-hint:focus-visible { outline: 2px solid #8EA8FF; outline-offset: 6px; border-radius: 6px; }
+    .pt-hint.miss { animation: ptMiss 0.45s ease; }
+    @keyframes ptNudge { from { transform: translateX(5px); } to { transform: translateX(-5px); } }
+    @keyframes ptMiss { 30% { scale: 1.12; } }
     .pt-empty, .pt-type { position: absolute; pointer-events: none; background: #fff; }
     .pt-empty { left: calc(26 * var(--u)); top: calc(182.5 * var(--u)); width: calc(338 * var(--u)); height: calc(51 * var(--u)); }
     .pt-type { left: calc(40 * var(--u)); top: calc(205 * var(--u)); width: calc(118 * var(--u)); height: calc(24 * var(--u)); border-left: 1.5px solid #3B63FB; display: none; }
@@ -1104,7 +1112,13 @@
       .pt-d .pt-ph { width: calc(100vw - 36px); padding: 0; border-radius: 8px; } .pt-d .pt-scr { border-radius: 8px; }
       .pt-d { gap: 24px; } .pt-d .pt-side { width: 100%; } .pt-d .pt-side ol { grid-template-columns: repeat(3, auto); }
     }
-    @media (prefers-reduced-motion: reduce) { .pt *, .pt *::after { transition-duration: 0.01s !important; } .pt .pt-type, .pt button.next::after { animation: none; } }
+    @media (max-width: 1100px) {
+      .pt-d .pt-hint { top: 100%; left: 50%; right: auto; margin: 12px 0 0; padding: 0 0 6px; max-width: none; white-space: nowrap; transform: translateX(-50%); font-size: 17px; } .pt-d .pt-hint svg { display: none; }
+    }
+    @media (max-width: 900px) {
+      .pt .pt-hint { top: 100%; left: 50%; right: auto; margin: 12px 0 0; padding: 0 0 6px; max-width: none; white-space: nowrap; transform: translateX(-50%); font-size: 17px; } .pt .pt-hint svg { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { .pt *, .pt *::after { transition-duration: 0.01s !important; } .pt .pt-type, .pt .pt-hint svg { animation: none; } }
     /* Confirmation: product gradient behind the page, rebuilt in CSS */
     .cgw { flex: 1; min-height: 0; container-type: size; display: flex; align-items: center; justify-content: center; }
     .cg { position: relative; width: min(100cqw, calc(100cqh * 2560 / 1956)); aspect-ratio: 2560 / 1956; border-radius: 10px; box-shadow: 0 8px 40px rgba(0,0,0,0.6); }
@@ -2101,7 +2115,7 @@
     <div class="h2">Try the mobile checkout.</div>
   </div>
   <div class="pt" data-at="email" data-pay="apple">
-    <div class="pt-ph" onclick=""><div class="pt-scr">
+    <div class="pt-ph" onclick=""><button type="button" class="pt-hint" data-go="type"><svg viewBox="0 0 44 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M43 8H2M8.5 1.5 2 8l6.5 6.5"/></svg><span></span></button><div class="pt-scr">
       <div class="pt-bar" aria-hidden="true"><b>9:41</b><i></i><svg viewBox="0 0 46 13" fill="currentColor"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="4.5" y="5.5" width="3" height="7.5" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/><rect x="13.5" y="0" width="3" height="13" rx="1"/><rect x="21.5" y="0.5" width="21" height="12" rx="3.5" fill="none" stroke="currentColor" opacity="0.45"/><rect x="23" y="2" width="18" height="9" rx="2"/><rect x="43.7" y="4.5" width="1.6" height="4" rx="0.8" opacity="0.5"/></svg></div>
       <div class="pt-s pt-email">
         <img data-src="portfolio/assets/images/proto-email.webp" alt="Email step of the Adobe mobile checkout">
@@ -2147,7 +2161,7 @@
     <div class="h2">Try the desktop checkout.</div>
   </div>
   <div class="pt pt-d" data-at="email" data-pay="card">
-    <div class="pt-ph" onclick=""><div class="pt-scr">
+    <div class="pt-ph" onclick=""><button type="button" class="pt-hint" data-go="type"><svg viewBox="0 0 44 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M43 8H2M8.5 1.5 2 8l6.5 6.5"/></svg><span></span></button><div class="pt-scr">
       <div class="pt-mac"><i></i><svg style="--x:92" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5h15v11h-15zM7.5 4.5v11"/></svg><button type="button" class="pt-back" data-go="back" aria-label="Back"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 3.5 6 10l6.5 6.5"/></svg></button><svg style="--x:164" viewBox="0 0 20 20" fill="none" stroke="#B4B4B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3.5 14 10l-6.5 6.5"/></svg><button type="button" class="ad" data-go="reload" aria-label="Reload and start over"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="5" width="8" height="6" rx="1.4" fill="#58585C"/><path d="M3.8 5V3.6a2.2 2.2 0 0 1 4.4 0V5" fill="none" stroke="#58585C" stroke-width="1.3"/></svg>adobe.com<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 10a6.5 6.5 0 1 1-2-4.7L16.5 7M16.5 3v4h-4"/></svg></button><svg style="--x:1160" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12.5V2.5M6.5 5.5 10 2.5l3.5 3M6 8.5H4v9h12v-9h-2"/></svg><svg style="--x:1200" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5v13M3.5 10h13"/></svg><svg style="--x:1240" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11v11h-11zM3.5 13.5h-1v-11h11v1"/></svg></div>
       <div class="pt-s pt-email">
         <img data-src="portfolio/assets/images/proto-d-email.webp" alt="Email step of the Adobe desktop checkout, next to the cart">
@@ -3182,15 +3196,27 @@
 <script>
   // Checkout prototypes, mobile and desktop: taps move between the finished screens
   document.querySelectorAll('.pt').forEach(pt => {
-    const pay = pt.dataset.pay, set = v => () => { pt.dataset.pay = v; };
+    const pay = pt.dataset.pay, set = v => () => { pt.dataset.pay = v; hint(); };
     const slide = pt.closest('.slide'), scr = pt.querySelector('.pt-scr'), $ = s => pt.querySelector(s);
     const steps = [...pt.querySelectorAll('[data-step]:not(.pt-re)')];
     let timer, flash, on = false;
+    const note = $('.pt-hint'), desk = pt.classList.contains('pt-d'), verb = desk ? 'Click' : 'Tap';
+    // The note names the next thing to click and lines up with it, in page units (see --y and --h on the buttons)
     const hint = () => {
-      pt.querySelectorAll('.next').forEach(b => b.classList.remove('next'));
-      const at = pt.dataset.at;
-      if (at === 'email') $(pt.classList.contains('typed') ? '[data-go="next"]' : '[data-go="type"]').classList.add('next');
-      if (at === 'pay') pt.querySelectorAll('[data-go="buy"]').forEach(b => b.classList.add('next'));
+      const at = pt.dataset.at, top = desk ? 52 : 50, tall = desk ? 952 : 844;
+      let go = { email: pt.classList.contains('typed') ? 'next' : 'type', cart: 'close', pay: 'buy', done: 'reload' }[at];
+      let text = { type: verb + ' the email field', next: verb + ' Continue', close: 'Tap the arrow to close', buy: verb + ' Agree and subscribe', reload: '' }[go];
+      const b = at === 'pay' ? $(`[data-by="${pt.dataset.pay}"] [data-go="buy"]`) : $(`.h[data-go="${go}"]`);
+      let y = top + (b ? +b.style.getPropertyValue('--y') + b.style.getPropertyValue('--h') / 2 : 0), down = false;
+      if (at === 'cart') y += 844 - 86 - 50 - 454;
+      if (at === 'pay' && !desk) {
+        y -= $('.pt-pay').scrollTop / (scr.clientWidth / 390);
+        if (y > 740 || y < 60) { down = true; go = 'down'; text = 'Scroll down'; y = 600; }
+      }
+      if (desk && innerWidth <= 600) text = 'Tap the page to continue';
+      note.dataset.go = go; note.lastChild.textContent = text;
+      note.classList.toggle('left', desk && at === 'email'); note.classList.toggle('down', down);
+      note.style.setProperty('--hy', y / tall * 100 + '%');
     };
     const show = at => {
       clearTimeout(timer); pt.classList.remove('wait', 'typing');
@@ -3213,6 +3239,7 @@
       cart: () => show('cart'), close: () => show('email'), email: () => show('email'),
       card: set('card'), apple: set('apple'), google: set('google'), paypal: set('paypal'),
       reload: () => reset(),
+      down: () => $('.pt-pay').scrollTo({ top: 9999, behavior: 'smooth' }),
       back: () => show(pt.dataset.at === 'done' ? 'pay' : 'email'),
       buy: () => { pt.classList.add('wait'); clearTimeout(timer); timer = setTimeout(() => show('done'), 1000); }
     };
@@ -3222,8 +3249,9 @@
       if (b && b.dataset.go) return go[b.dataset.go]();
       // On a phone the desktop page is too small to aim at, so a tap anywhere takes the next step
       if (scr.contains(e.target) && innerWidth <= 600 && pt.classList.contains('pt-d')) return pt.dataset.at === 'done' ? reset() : go[pt.dataset.at === 'pay' ? 'buy' : 'next']();
-      if (scr.contains(e.target)) { scr.classList.add('show'); clearTimeout(flash); flash = setTimeout(() => scr.classList.remove('show'), 350); }
+      if (scr.contains(e.target)) { note.classList.add('miss'); clearTimeout(flash); flash = setTimeout(() => note.classList.remove('miss'), 450); }
     });
+    $('.pt-pay').addEventListener('scroll', hint, { passive: true }); addEventListener('resize', hint);
     // Space and Enter press the focused button instead of changing the slide
     pt.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') e.stopPropagation(); });
     const check = () => {
